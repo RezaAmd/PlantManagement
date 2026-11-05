@@ -1,0 +1,29 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/SharedKernel.Domain/SharedKernel.Domain.csproj" Id="9b35b885-c466-4761-9915-f4684aa85639" />
+  </Folder>
+  <Folder Name="/src/Hosts/">
+    <Project Path="src/Hosts/WebApi/WebApi.csproj" Id="a836b4e2-da68-4bef-85c8-098156806206" />
+  </Folder>
+  <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Care/">
+    <Project Path="src/Modules/Care/Care.Domain/Care.Domain.csproj" Id="d3b0f4c3-3c51-47ac-bf3c-51f980c3bb30" />
+  </Folder>
+  <Folder Name="/src/Modules/Catalog/">
+    <Project Path="src/Modules/Catalog/Catalog.Domain/Catalog.Domain.csproj" Id="f48aba59-e05f-4a05-af02-97cf62b5a2d1" />
+  </Folder>
+  <Folder Name="/src/Modules/Facility/">
+    <Project Path="src/Modules/Facility/Facility.Domain/Facility.Domain.csproj" Id="660a0452-c3c6-4d76-b459-2d39d4979fb8" />
+  </Folder>
+  <Folder Name="/src/Modules/Inventory/" />
+  <Folder Name="/src/Modules/Metadata/">
+    <Project Path="src/Modules/Metadata/Metadata.Domain/Metadata.Domain.csproj" Id="6329b6f4-6f83-460b-80ec-29ae1f1b858a" />
+  </Folder>
+  <Folder Name="/src/Modules/Plant/">
+    <Project Path="src/Modules/Plant/Plant.Domain/Plant.Domain.csproj" Id="8d303814-d38a-477b-bbed-9ea1797da539" />
+  </Folder>
+  <Folder Name="/src/Modules/Production/">
+    <Project Path="src/Modules/Production/Production.Domain/Production.Domain.csproj" Id="e5edad18-5061-481d-ac1f-7d4344545f9a" />
+  </Folder>
+</Solution>
