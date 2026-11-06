@@ -5,16 +5,9 @@ namespace Plant.Domain;
 /// </summary>
 public class PlantEntity : BaseEntity
 {
-    public Guid PlantDefinitionId { get; set; }
-    public Guid? PlantCultivarId { get; set; }
-    public Guid? CurrentLocationId { get; set; }
-    public string PlantCode { get; set; } = null!;
-    public DateOnly? AcquiredOn { get; set; }
-    public DateOnly? PlantedOn { get; set; }
-    public PlantStatus Status { get; set; } = PlantStatus.Active;
-    public string? Notes { get; set; }
-
-    public ICollection<PlantMediaEntity> Media { get; set; } = new List<PlantMediaEntity>();
-    public ICollection<PlantLocationHistoryEntity> LocationHistory { get; set; } = new List<PlantLocationHistoryEntity>();
-    public ICollection<PlantStatusHistoryEntity> StatusHistory { get; set; } = new List<PlantStatusHistoryEntity>();
+    public string Name { get; set; } = string.Empty;
+    public string ScientificName { get; set; } = string.Empty;
+    public string? Description { get; set; }
+    public long CreatedAt { get; init; } = DateTimeOffset.Now.ToUnixTimeSeconds();
+    public long? UpdatedAt { get; set; }
 }

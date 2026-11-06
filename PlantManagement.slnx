@@ -1,7 +1,9 @@
 <Solution>
   <Folder Name="/src/" />
   <Folder Name="/src/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/SharedKernel.Application/SharedKernel.Application.csproj" Id="68146445-0d1d-40ee-9f93-0f3ae758e6d7" />
     <Project Path="src/BuildingBlocks/SharedKernel.Domain/SharedKernel.Domain.csproj" Id="9b35b885-c466-4761-9915-f4684aa85639" />
+    <Project Path="src/BuildingBlocks/SharedKernel.Infrastructure/SharedKernel.Infrastructure.csproj" Id="26e998ed-5694-41d9-9f97-b6e981194c03" />
   </Folder>
   <Folder Name="/src/Hosts/">
     <Project Path="src/Hosts/WebApi/WebApi.csproj" Id="a836b4e2-da68-4bef-85c8-098156806206" />

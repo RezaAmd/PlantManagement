@@ -1,16 +1,5 @@
 namespace SharedKernel.Domain;
 
-public enum PlantStatus
-{
-    Active = 1,
-    Inactive = 2,
-    Sick = 3,
-    Quarantined = 4,
-    Deceased = 5,
-    Sold = 6,
-    Archived = 7
-}
-
 public enum ObservationSeverity
 {
     Unknown = 0,
