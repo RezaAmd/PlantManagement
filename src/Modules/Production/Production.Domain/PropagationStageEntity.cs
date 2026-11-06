@@ -8,4 +8,6 @@ public class PropagationStageEntity : BaseEntity
     public string? Description { get; set; }
     public long? CompletedAt { get; set; }
     public long CreatedAt { get; set; } = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+
+    public ICollection<PropagationRecordEntity> Records { get; set; } = [];
 }
