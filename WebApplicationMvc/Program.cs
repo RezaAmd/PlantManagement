@@ -1,7 +1,11 @@
+using Plant.Infrastructure;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddPlantModule(builder.Configuration);
 
 var app = builder.Build();
 
