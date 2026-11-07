@@ -11,4 +11,10 @@
     <Folder Include="PropagationStages\Queries\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\SharedKernel.Application\SharedKernel.Application.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\SharedKernel.Domain\SharedKernel.Domain.csproj" />
+    <ProjectReference Include="..\Propagation.Domain\Propagation.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

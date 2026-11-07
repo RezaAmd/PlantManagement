@@ -7,7 +7,7 @@
   </Folder>
   <Folder Name="/src/Hosts/">
     <Project Path="src/Hosts/WebApi/WebApi.csproj" Id="a836b4e2-da68-4bef-85c8-098156806206" />
-    <Project Path="WebApplicationMvc/WebApplicationMvc.csproj" Id="ee1cfc9a-5a99-4e80-bd9b-217187bea026" />
+    <Project Path="src/Hosts/WebApplicationMvc/WebApplicationMvc.csproj" Id="ee1cfc9a-5a99-4e80-bd9b-217187bea026" />
   </Folder>
   <Folder Name="/src/Modules/" />
   <Folder Name="/src/Modules/Care/">
@@ -28,9 +28,9 @@
     <Project Path="src/Modules/Plant/Plant.Domain/Plant.Domain.csproj" Id="8d303814-d38a-477b-bbed-9ea1797da539" />
     <Project Path="src/Modules/Plant/Plant.Infrastructure/Plant.Infrastructure.csproj" Id="cc895bed-2d1c-44b2-b52b-b50ae43c413e" />
   </Folder>
-  <Folder Name="/src/Modules/Production/">
-    <Project Path="src/Modules/Production/Production.Domain/Production.Domain.csproj" Id="e5edad18-5061-481d-ac1f-7d4344545f9a" />
-    <Project Path="src/Modules/Production/Production.Infrastructure/Production.Infrastructure.csproj" Id="41d28c67-eb06-4352-8bfe-ebc892c0f038" />
-    <Project Path="src/Modules/Production/Propagation.Application/Propagation.Application.csproj" Id="a3742108-9a40-4a4e-93a0-0452cb173c12" />
+  <Folder Name="/src/Modules/Propagation/">
+    <Project Path="src/Modules/Propagation/Propagation.Application/Propagation.Application.csproj" Id="a3742108-9a40-4a4e-93a0-0452cb173c12" />
+    <Project Path="src/Modules/Propagation/Propagation.Domain/Propagation.Domain.csproj" />
+    <Project Path="src/Modules/Propagation/Propagation.Infrastructure/Propagation.Infrastructure.csproj" />
   </Folder>
 </Solution>

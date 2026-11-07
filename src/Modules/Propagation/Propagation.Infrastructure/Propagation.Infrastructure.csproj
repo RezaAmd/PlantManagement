@@ -7,8 +7,9 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\SharedKernel.Domain\SharedKernel.Domain.csproj" />
     <ProjectReference Include="..\..\..\BuildingBlocks\SharedKernel.Infrastructure\SharedKernel.Infrastructure.csproj" />
-    <ProjectReference Include="..\Production.Domain\Production.Domain.csproj" />
+    <ProjectReference Include="..\Propagation.Domain\Propagation.Domain.csproj" />
   </ItemGroup>
 
 </Project>
