@@ -14,6 +14,6 @@ public interface IAppDbContext
     ChangeTracker ChangeTracker { get; }
     DatabaseFacade Database { get; }
 
-    //Task<Result> SaveChangeAsync(CancellationToken cancellationToken = default);
+    Task<Result<int>> SaveChangeAsync(CancellationToken cancellationToken = default);
     Task<IDbContextTransaction> BeginTransactionAsync();
 }

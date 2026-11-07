@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using AnyResults.Results;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Storage;
 using SharedKernel.Application.Abstractions;
@@ -22,5 +23,15 @@ public abstract class BaseDbContext : DbContext, IAppDbContext
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+    }
+
+    public async Task<Result<int>> SaveChangeAsync(CancellationToken cancellationToken = default)
+    {
+        int result = await SaveChangesAsync(cancellationToken);
+
+        if (result > 0)
+            return Result.Ok(result);
+
+        return Result.Fail();
     }
 }
