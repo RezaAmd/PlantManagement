@@ -15,8 +15,6 @@ internal sealed class AddPlantCommandHandler(
             scientificName: request.ScientificName);
 
         await context.Plants.AddAsync(plant, cancellationToken: cancellationToken);
-        await context.
-
-        throw new NotImplementedException();
+        return await context.SaveChangeAsync(cancellationToken);
     }
 }

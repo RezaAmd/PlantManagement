@@ -1,32 +1,38 @@
+using Microsoft.OpenApi;
+using Plant.Infrastructure;
+using WebApi.Endpoints;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+//builder.Services
+//    .AddScoped<IHttpUserContext, HttpUserContext>();
+
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "Plant management Api",
+        Version = "v1",
+        Description = "Vertical-slice friendly modular monolith API (skeleton)."
+    });
+});
+
+builder.Services.AddPlantModule(builder.Configuration);
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-
-var summaries = new[]
+app.UseSwagger();
+app.UseSwaggerUI(options =>
 {
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
-
-app.MapGet("/weatherforecast", () =>
-{
-    var forecast = Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
+    options.SwaggerEndpoint("/swagger/v1/swagger.json", "Desk Api v1");
 });
 
-app.Run();
+app.UseHttpsRedirection();
 
-internal record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
+//app.UseAuthentication();
+//app.UseAuthorization();
+
+app.MapPlantsEndpoint();
+
+await app.RunAsync();
