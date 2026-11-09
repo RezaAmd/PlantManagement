@@ -1,5 +1,6 @@
 using Microsoft.OpenApi;
 using Plant.Infrastructure;
+using Production.Infrastructure;
 using WebApi.Endpoints;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -18,7 +19,10 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 
-builder.Services.AddPlantModule(builder.Configuration);
+builder.Services
+    .AddPlantModule(builder.Configuration)
+    .AddPropagationModule(builder.Configuration)
+    ;
 
 var app = builder.Build();
 

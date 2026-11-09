@@ -9,6 +9,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\..\BuildingBlocks\SharedKernel.Domain\SharedKernel.Domain.csproj" />
     <ProjectReference Include="..\..\..\BuildingBlocks\SharedKernel.Infrastructure\SharedKernel.Infrastructure.csproj" />
+    <ProjectReference Include="..\Propagation.Application\Propagation.Application.csproj" />
     <ProjectReference Include="..\Propagation.Domain\Propagation.Domain.csproj" />
   </ItemGroup>
 

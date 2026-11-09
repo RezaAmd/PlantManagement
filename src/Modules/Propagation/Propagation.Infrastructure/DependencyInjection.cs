@@ -2,12 +2,15 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Production.Infrastructure.Persistence;
+using Propagation.Application.Abstractions;
+using Propagation.Application.PropagationBatches.Add;
+using SharedKernel.Infrastructure;
 
 namespace Production.Infrastructure;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddPropagationInfrastructure(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddPropagationModule(this IServiceCollection services, IConfiguration configuration)
     {
         //string? connectionString = configuration.GetConnectionString("DefaultConnection");
         //ArgumentException.ThrowIfNullOrWhiteSpace(connectionString);
@@ -17,6 +20,10 @@ public static class DependencyInjection
             //options.UseSqlServer(connectionString);
             options.UseInMemoryDatabase("propagation-module");
         });
+
+        services.AddScoped<IPropagationDbContext, PropagationDbContext>();
+
+        services.AddCustomMediator(typeof(PropagationBatchesCommand).Assembly);
 
         return services;
     }
