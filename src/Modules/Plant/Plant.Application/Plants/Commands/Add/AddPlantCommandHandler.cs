@@ -1,6 +1,4 @@
-﻿using Plant.Application.Abstractions;
-using Plant.Domain;
-using SharedKernel.Domain.Abstractions;
+﻿using Plant.Domain;
 
 namespace Plant.Application.Plants.Commands.Add;
 
@@ -13,6 +11,8 @@ internal sealed class AddPlantCommandHandler(
         var plant = PlantEntity.Create(
             name: request.Name,
             scientificName: request.ScientificName);
+
+        plant.Description = request.Description;
 
         await context.Plants.AddAsync(plant, cancellationToken: cancellationToken);
         return await context.SaveChangeAsync(cancellationToken);

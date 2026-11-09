@@ -13,11 +13,8 @@
   <ItemGroup>
     <ProjectReference Include="..\..\..\BuildingBlocks\SharedKernel.Application\SharedKernel.Application.csproj" />
     <ProjectReference Include="..\..\..\BuildingBlocks\SharedKernel.Domain\SharedKernel.Domain.csproj" />
+    <ProjectReference Include="..\Plant.Contract\Plant.Contract.csproj" />
     <ProjectReference Include="..\Plant.Domain\Plant.Domain.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Plants\Queries\" />
   </ItemGroup>
 
 </Project>

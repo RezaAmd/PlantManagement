@@ -25,6 +25,7 @@
   </Folder>
   <Folder Name="/src/Modules/Plant/">
     <Project Path="src/Modules/Plant/Plant.Application/Plant.Application.csproj" Id="f282ec78-332e-4cc5-951f-8f2ab91bc534" />
+    <Project Path="src/Modules/Plant/Plant.Contract/Plant.Contract.csproj" Id="d295ab80-e398-42ba-8ed8-06f5520b0f25" />
     <Project Path="src/Modules/Plant/Plant.Domain/Plant.Domain.csproj" Id="8d303814-d38a-477b-bbed-9ea1797da539" />
     <Project Path="src/Modules/Plant/Plant.Infrastructure/Plant.Infrastructure.csproj" Id="cc895bed-2d1c-44b2-b52b-b50ae43c413e" />
   </Folder>
