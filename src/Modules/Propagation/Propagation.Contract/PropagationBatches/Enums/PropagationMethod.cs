@@ -1,4 +1,4 @@
-﻿namespace Production.Domain.Enums;
+﻿namespace Propagation.Contract.PropagationBatches.Enums;
 
 public enum PropagationMethod : byte
 {

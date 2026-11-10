@@ -3,7 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Production.Infrastructure.Persistence;
 using Propagation.Application.Abstractions;
-using Propagation.Application.PropagationBatches.Add;
+using Propagation.Application.PropagationBatches.Commands.Add;
 using SharedKernel.Infrastructure;
 
 namespace Production.Infrastructure;
@@ -23,7 +23,7 @@ public static class DependencyInjection
 
         services.AddScoped<IPropagationDbContext, PropagationDbContext>();
 
-        services.AddCustomMediator(typeof(PropagationBatchesCommand).Assembly);
+        services.AddCustomMediator(typeof(AddPropagationBatchesCommand).Assembly);
 
         return services;
     }

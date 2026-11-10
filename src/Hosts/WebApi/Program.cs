@@ -38,5 +38,6 @@ app.UseHttpsRedirection();
 //app.UseAuthorization();
 
 app.MapPlantsEndpoint();
+app.MapPropagationBatchEndpoints();
 
 await app.RunAsync();

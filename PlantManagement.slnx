@@ -31,6 +31,7 @@
   </Folder>
   <Folder Name="/src/Modules/Propagation/">
     <Project Path="src/Modules/Propagation/Propagation.Application/Propagation.Application.csproj" Id="a3742108-9a40-4a4e-93a0-0452cb173c12" />
+    <Project Path="src/Modules/Propagation/Propagation.Contract/Propagation.Contract.csproj" Id="8c12d019-c26c-40a3-b2ec-f19e0dea2eb8" />
     <Project Path="src/Modules/Propagation/Propagation.Domain/Propagation.Domain.csproj" />
     <Project Path="src/Modules/Propagation/Propagation.Infrastructure/Propagation.Infrastructure.csproj" />
   </Folder>
