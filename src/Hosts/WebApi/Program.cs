@@ -1,6 +1,7 @@
 using Microsoft.OpenApi;
 using Plant.Infrastructure;
 using Production.Infrastructure;
+using SharedKernel.Infrastructure;
 using WebApi.Endpoints;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -24,7 +25,11 @@ builder.Services
     .AddPropagationModule(builder.Configuration)
     ;
 
+builder.Services.AddGlobalException();
+
 var app = builder.Build();
+
+app.UseGlobalException();
 
 app.UseSwagger();
 app.UseSwaggerUI(options =>
