@@ -13,6 +13,7 @@ public class PropagationBatchEntity : BaseEntity
 
     public ICollection<PropagationStageEntity> Stages { get; set; } = [];
 
+    protected PropagationBatchEntity() { }
     public PropagationBatchEntity(PropagationMethod method, PropagationStageEntity firstStage)
     {
         Method = method;
