@@ -43,6 +43,10 @@ namespace Propagation.Infrastructure.Persistence.Migrations
                     b.Property<byte>("Method")
                         .HasColumnType("tinyint");
 
+                    b.Property<string>("ParentPlantSnapshot")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
                     b.Property<Guid?>("PlantId")
                         .HasColumnType("uniqueidentifier");
 
