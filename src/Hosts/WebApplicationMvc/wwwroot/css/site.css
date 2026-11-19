@@ -1,3 +1,18 @@
+:root {
+  --bs-font-sans-serif: IRANSans, Tahoma, sans-serif;
+  --bs-body-font-family: IRANSans, Tahoma, sans-serif;
+  --bs-heading-font-family: IRANSans, Tahoma, sans-serif;
+}
+
+body,
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: var(--bs-body-font-family);
+}
+
 html {
   font-size: 14px;
 }

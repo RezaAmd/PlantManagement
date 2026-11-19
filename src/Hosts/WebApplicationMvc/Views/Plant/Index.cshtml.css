@@ -1,4 +1,4 @@
-.plant-collection { color: #193930; font-family: Tahoma, sans-serif; line-height: 1.7; }
+.plant-collection { color: #193930; line-height: 1.7; }
 .collection-header {
     padding: clamp(1.35rem, 4vw, 3rem);
     border-radius: 1.25rem;
