@@ -11,7 +11,7 @@ internal sealed class PlantObservationEntityConfiguration : IEntityTypeConfigura
     public void Configure(EntityTypeBuilder<PlantObservationEntity> builder)
     {
         // Table Name
-        builder.ToTable("PlantObservations");
+        builder.ToTable("PlantObservations", "plant");
 
         // Primary Key
         builder.HasKey(x => x.Id);

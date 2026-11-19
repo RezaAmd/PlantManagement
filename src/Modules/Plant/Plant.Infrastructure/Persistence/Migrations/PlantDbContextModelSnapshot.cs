@@ -52,6 +52,57 @@ namespace Plant.Infrastructure.Persistence.Migrations
 
                     b.ToTable("Plants", "plant");
                 });
+
+            modelBuilder.Entity("Plant.Domain.PlantObservationEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<long>("CreatedAt")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Note")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<long>("ObservedAt")
+                        .HasColumnType("bigint");
+
+                    b.Property<Guid>("PlantId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Unit")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<decimal?>("Value")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PlantId");
+
+                    b.ToTable("PlantObservations", "plant");
+                });
+
+            modelBuilder.Entity("Plant.Domain.PlantObservationEntity", b =>
+                {
+                    b.HasOne("Plant.Domain.PlantEntity", "Plant")
+                        .WithMany("Observations")
+                        .HasForeignKey("PlantId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Plant");
+                });
+
+            modelBuilder.Entity("Plant.Domain.PlantEntity", b =>
+                {
+                    b.Navigation("Observations");
+                });
 #pragma warning restore 612, 618
         }
     }

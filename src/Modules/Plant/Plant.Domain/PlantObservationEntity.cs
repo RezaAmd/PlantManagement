@@ -11,6 +11,11 @@ public sealed class PlantObservationEntity : BaseEntity
 
     public PlantEntity? Plant { get; private set; }
 
+    private PlantObservationEntity()
+    {
+        Note = string.Empty;
+    }
+
     public PlantObservationEntity(Guid plantId, string note, long? observedAt = null)
     {
         if (plantId == Guid.Empty)
