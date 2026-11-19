@@ -5,9 +5,9 @@ namespace Propagation.Application.PropagationBatches.Commands.Add;
 
 internal sealed class AddPropagationBatchesCommandHandler(
     IPropagationDbContext propagationDbContext
-    ) : IRequestHandler<AddPropagationBatchesCommand, Result>
+    ) : IRequestHandler<AddPropagationBatchesCommand, Result<AddPropagationBatchesCommandResponse>>
 {
-    public async Task<Result> Handle(AddPropagationBatchesCommand request, CancellationToken cancellationToken)
+    public async Task<Result<AddPropagationBatchesCommandResponse>> Handle(AddPropagationBatchesCommand request, CancellationToken cancellationToken)
     {
         var stage = PropagationStageEntity.Create(request.FirstStageTitle);
 
@@ -25,6 +25,6 @@ internal sealed class AddPropagationBatchesCommandHandler(
             return Result.Ok(new AddPropagationBatchesCommandResponse { Id = propagationBatch.Id });
         }
 
-        return saveResult;
+        return Result.Fail();
     }
 }

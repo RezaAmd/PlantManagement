@@ -1,5 +1,7 @@
 <Solution>
   <Folder Name="/docs/">
+    <File Path="docs/Plant-Module.md" />
+    <File Path="docs/Propagation-Module.md" />
     <File Path="docs/README.md" />
     <File Path="docs/agent-workflow.md" />
     <File Path="docs/module-rules.md" />

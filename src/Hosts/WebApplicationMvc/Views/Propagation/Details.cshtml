@@ -1,0 +1,92 @@
+@model Propagation.Contract.PropagationBatches.Models.PropagationBatchDetailsDto
+@using System.Globalization
+@{
+    ViewData["Title"] = "جزئیات دسته تکثیر";
+    var activeId = Model.Stages.FirstOrDefault(stage => stage.CompletedAt == null)?.Id;
+    var types = new Dictionary<byte, string> { [5] = "فعالیت", [10] = "مشاهده", [15] = "آزمایش", [20] = "نتیجه", [25] = "یادداشت" };
+    string DateLabel(long seconds) => DateTimeOffset.FromUnixTimeSeconds(seconds).ToLocalTime().ToString("yyyy/MM/dd HH:mm", CultureInfo.GetCultureInfo("fa-IR"));
+    var method = (byte)Model.Batch.Method switch
+    {
+        5 => "بذر", 10 => "قلمه", 15 => "تقسیم بوته", 20 => "پیوند", 25 => "کشت بافت", 30 => "سایر", _ => "نامشخص"
+    };
+}
+<h1>جزئیات دسته تکثیر</h1>
+<dl>
+    <dt>شناسه دسته</dt><dd dir="ltr">@Model.Batch.Id</dd>
+    <dt>روش تکثیر</dt><dd>@method</dd>
+    <dt>توضیحات</dt><dd>@(Model.Batch.Description ?? "—")</dd>
+</dl>
+<a asp-action="Index">بازگشت به دسته‌های تکثیر</a>
+
+<section class="my-4" id="timeline">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2>مراحل تکثیر</h2>
+        <button type="button" class="btn btn-primary" data-op="Create" data-kind="stage">افزودن مرحله</button>
+    </div>
+    @if (Model.Stages.Count == 0) { <p>هنوز مرحله‌ای ثبت نشده است.</p> }
+    @foreach (var stage in Model.Stages)
+    {
+        var active = stage.Id == activeId;
+        <article class="card mb-3" id="stage-@stage.Id" data-stage="@stage.Id">
+            <div class="card-body">
+                <span class="badge @(active ? "bg-success" : "bg-secondary")">@(active ? "مرحله جاری" : stage.CompletedAt.HasValue ? "پایان‌یافته" : "در انتظار")</span>
+                <h3 class="mt-2">@stage.Title</h3>
+                <p class="text-muted">ثبت: @DateLabel(stage.CreatedAt) @if (stage.CompletedAt is long end) { <span> · پایان: @DateLabel(end)</span> }</p>
+                <p>@stage.Description</p>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    @if (active)
+                    {
+                        <button class="btn btn-primary btn-sm" data-kind="record" data-op="Create">افزودن گزارش</button>
+                        <button class="btn btn-outline-success btn-sm" data-kind="stage" data-op="Complete" data-title="@stage.Title">پایان مرحله</button>
+                    }
+                    <button class="btn btn-outline-secondary btn-sm" data-kind="stage" data-op="Update" data-title="@stage.Title" data-description="@stage.Description">ویرایش مرحله</button>
+                    @if (Model.Stages.Count > 1)
+                    {
+                        <button class="btn btn-outline-danger btn-sm" data-kind="stage" data-op="Delete" data-title="@stage.Title">حذف مرحله</button>
+                    }
+                </div>
+                <h4>گزارش‌ها (@stage.Records.Count)</h4>
+                @if (stage.Records.Count == 0) { <p class="text-muted">هنوز گزارشی برای این مرحله ثبت نشده است.</p> }
+                <ul class="list-group list-group-flush">
+                @foreach (var record in stage.Records)
+                {
+                    <li class="list-group-item" data-record="@record.Id">
+                        <strong>@record.Title</strong> · @types.GetValueOrDefault(record.Type, "نامشخص")
+                        <small class="text-muted">@DateLabel(record.CreatedAt)</small>
+                        <p>@record.Description</p>
+                        <button class="btn btn-outline-secondary btn-sm" data-kind="record" data-op="Update" data-title="@record.Title" data-description="@record.Description" data-type="@record.Type">ویرایش گزارش</button>
+                        <button class="btn btn-outline-danger btn-sm" data-kind="record" data-op="Delete" data-title="@record.Title">حذف گزارش</button>
+                    </li>
+                }
+                </ul>
+            </div>
+        </article>
+    }
+</section>
+<dialog id="editor" aria-labelledby="editorTitle" class="rounded border p-4">
+    <form id="timelineForm" method="post" data-stage-url="@Url.Action("EditStage")" data-record-url="@Url.Action("EditRecord")">
+        @Html.AntiForgeryToken()
+        <h2 id="editorTitle"></h2>
+        <input type="hidden" name="BatchId" value="@Model.Batch.Id" />
+        <input type="hidden" name="StageId" /><input type="hidden" name="RecordId" /><input type="hidden" name="Operation" />
+        <p id="confirmation"></p>
+        <fieldset id="fields">
+            <label class="form-label" for="timelineTitle">عنوان</label>
+            <input id="timelineTitle" class="form-control mb-3" name="Title" required />
+            <div id="typeField">
+                <label class="form-label" for="recordType">نوع گزارش</label>
+                <select id="recordType" name="Type" class="form-select mb-3">
+                    @foreach (var type in types) { <option value="@type.Key">@type.Value</option> }
+                </select>
+            </div>
+            <label class="form-label" for="timelineDescription">توضیحات (اختیاری)</label>
+            <textarea id="timelineDescription" class="form-control mb-3" name="Description" maxlength="2000"></textarea>
+        </fieldset>
+        <p class="text-danger" role="alert" id="editorError"></p>
+        <button class="btn btn-primary" id="submitTimeline">ذخیره</button>
+        <button type="button" class="btn btn-outline-secondary" id="cancelTimeline">انصراف</button>
+    </form>
+</dialog>
+@section Scripts {
+    <script src="~/js/propagation-details.js" asp-append-version="true" defer></script>
+}

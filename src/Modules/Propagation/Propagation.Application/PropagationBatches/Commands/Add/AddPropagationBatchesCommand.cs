@@ -3,7 +3,7 @@ using SharedKernel.Domain.Primitives;
 
 namespace Propagation.Application.PropagationBatches.Commands.Add;
 
-public sealed record AddPropagationBatchesCommand : IRequest<Result>
+public sealed record AddPropagationBatchesCommand : IRequest<Result<AddPropagationBatchesCommandResponse>>
 {
     public PropagationMethod Method { get; set; }
     public string FirstStageTitle { get; set; } = string.Empty;
