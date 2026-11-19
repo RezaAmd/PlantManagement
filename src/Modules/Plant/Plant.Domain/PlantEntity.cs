@@ -11,6 +11,8 @@ public class PlantEntity : BaseEntity
     public long CreatedAt { get; init; }
     public long? UpdatedAt { get; set; }
 
+    public ICollection<PlantObservationEntity> Observations { get; set; } = [];
+
     public PlantEntity(string name, string scientificName)
     {
         Name = name;
