@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/docs/">
+    <File Path="docs/README.md" />
+  </Folder>
   <Folder Name="/src/" />
   <Folder Name="/src/BuildingBlocks/">
     <Project Path="src/BuildingBlocks/SharedKernel.Application/SharedKernel.Application.csproj" Id="68146445-0d1d-40ee-9f93-0f3ae758e6d7" />
