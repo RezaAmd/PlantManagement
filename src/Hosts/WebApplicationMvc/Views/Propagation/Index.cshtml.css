@@ -1,0 +1,104 @@
+.propagation-container {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.page-header {
+    border-bottom: 2px solid #2E8B57; /* Sea Green */
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+}
+
+.page-title {
+    color: #8B4513; /* Saddle Brown */
+    font-weight: 700;
+}
+
+.propagation-table {
+    border-collapse: separate;
+    border-spacing: 0 0.5rem;
+}
+
+.propagation-table thead th {
+    background-color: #2E8B57; /* Sea Green */
+    color: white;
+    border: none;
+    padding: 1rem;
+}
+
+.propagation-table thead th:first-child {
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.propagation-table thead th:last-child {
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+.propagation-table tbody tr {
+    background-color: #fcf8f3; /* Light Dirt/Sand color */
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.propagation-table tbody tr:hover {
+    transform: scale(1.01);
+    box-shadow: 0 2px 8px rgba(139, 69, 19, 0.1);
+    background-color: #f5ece1;
+}
+
+.propagation-table tbody td {
+    padding: 1rem;
+    border: none;
+    vertical-align: middle;
+}
+
+.propagation-table tbody td:first-child {
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.propagation-table tbody td:last-child {
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+.status-badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.status-active {
+    background-color: #3CB371; /* Medium Sea Green */
+    color: white;
+}
+
+.method-badge {
+    background-color: #A0522D; /* Sienna */
+    color: white;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+}
+
+.btn-refresh {
+    background-color: #228B22; /* Forest Green */
+    color: white;
+    border: none;
+    padding: 0.5rem 1.5rem;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+
+.btn-refresh:hover {
+    background-color: #1a6b1a;
+    color: white;
+}
+
+.loading-spinner {
+    color: #8B4513;
+}

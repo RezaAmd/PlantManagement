@@ -1,4 +1,5 @@
 using Plant.Infrastructure;
+using Production.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -6,6 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddPlantModule(builder.Configuration);
+builder.Services.AddPropagationModule(builder.Configuration);
 
 var app = builder.Build();
 
@@ -30,5 +32,6 @@ app.MapControllerRoute(
     .WithStaticAssets();
 
 await app.Services.MigratePlantDatabaseAsync();
+await app.Services.MigratePropagationDatabaseAsync();
 
 app.Run();

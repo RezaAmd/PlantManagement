@@ -1,0 +1,127 @@
+@{
+    ViewData["Title"] = "مدیریت تکثیر";
+}
+
+<div class="propagation-container mt-4">
+    <div class="page-header d-flex justify-content-between align-items-center">
+        <div>
+            <h1 class="page-title">دسته‌های تکثیر</h1>
+            <p class="text-muted">مدیریت و مشاهده وضعیت تکثیر گیاهان</p>
+        </div>
+        <button id="refreshBtn" class="btn-refresh">
+            <i class="bi bi-arrow-clockwise"></i> به‌روزرسانی
+        </button>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table propagation-table" id="propagationTable">
+            <thead>
+                <tr>
+                    <th>کد دسته</th>
+                    <th>روش تکثیر</th>
+                    <th>تاریخ شروع</th>
+                    <th>توضیحات</th>
+                    <th>وضعیت</th>
+                </tr>
+            </thead>
+            <tbody id="propagationList">
+                <!-- Data will be loaded here via JS -->
+                <tr>
+                    <td colspan="5" class="text-center py-5">
+                        <div class="spinner-border loading-spinner" role="status">
+                            <span class="visually-hidden">در حال بارگذاری...</span>
+                        </div>
+                        <p class="mt-2">در حال دریافت اطلاعات...</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const listContainer = document.getElementById('propagationList');
+            const refreshBtn = document.getElementById('refreshBtn');
+
+            async function fetchPropagationBatches() {
+                listContainer.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="text-center py-5">
+                            <div class="spinner-border loading-spinner" role="status">
+                                <span class="visually-hidden">در حال بارگذاری...</span>
+                            </div>
+                            <p class="mt-2">در حال دریافت اطلاعات...</p>
+                        </td>
+                    </tr>
+                `;
+
+                try {
+                    const response = await fetch('/Propagation/ListData');
+                    if (!response.ok) throw new Error('Network response was not ok');
+                    
+                    const data = await response.json();
+                    renderTable(data);
+                } catch (error) {
+                    console.error('Error fetching data:', error);
+                    listContainer.innerHTML = `
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-danger">
+                                خطا در دریافت اطلاعات. لطفا دوباره تلاش کنید.
+                            </td>
+                        </tr>
+                    `;
+                }
+            }
+
+            function renderTable(batches) {
+                if (!batches || batches.length === 0) {
+                    listContainer.innerHTML = `
+                        <tr>
+                            <td colspan="5" class="text-center py-4">
+                                هیچ دسته تکثیری یافت نشد.
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                listContainer.innerHTML = batches.map(batch => `
+                    <tr>
+                        <td class="fw-bold">${batch.code}</td>
+                        <td><span class="method-badge">${getMethodLabel(batch.method)}</span></td>
+                        <td>${formatDate(batch.startedAt || batch.createdAt)}</td>
+                        <td>${batch.description || '-'}</td>
+                        <td><span class="status-badge status-active">فعال</span></td>
+                    </tr>
+                `).join('');
+            }
+
+            function getMethodLabel(method) {
+                const methods = {
+                    5: 'بذر',
+                    10: 'قلمه',
+                    15: 'تقسیم بوته',
+                    20: 'پیوند',
+                    25: 'کشت بافت',
+                    30: 'سایر'
+                };
+                return methods[method] || 'نامشخص';
+            }
+
+            function formatDate(timestamp) {
+                if (!timestamp) return '-';
+                // Assuming timestamp is in milliseconds or ticks, adjust if necessary
+                // For simplicity, using basic JS Date
+                const date = new Date(timestamp);
+                return date.toLocaleDateString('fa-IR');
+            }
+
+            refreshBtn.addEventListener('click', fetchPropagationBatches);
+
+            // Initial load
+            fetchPropagationBatches();
+        });
+    </script>
+}
