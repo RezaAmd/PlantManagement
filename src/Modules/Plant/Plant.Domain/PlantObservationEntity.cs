@@ -25,6 +25,7 @@ public sealed class PlantObservationEntity : BaseEntity
         if (observedAt.HasValue == false)
             observedAt = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
 
+        ObservedAt = observedAt.Value;
         CreatedAt = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
     }
 
@@ -41,5 +42,17 @@ public sealed class PlantObservationEntity : BaseEntity
         };
 
         return observation;
+    }
+
+    public void Update(string note, decimal? value = null, string? unit = null, long? observedAt = null)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(note);
+
+        Note = note.Trim();
+        Value = value;
+        Unit = string.IsNullOrWhiteSpace(unit) ? null : unit.Trim();
+
+        if (observedAt.HasValue)
+            ObservedAt = observedAt.Value;
     }
 }

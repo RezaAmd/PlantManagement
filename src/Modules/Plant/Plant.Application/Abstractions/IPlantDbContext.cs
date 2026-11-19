@@ -7,4 +7,5 @@ namespace Plant.Application.Abstractions;
 public interface IPlantDbContext : IAppDbContext
 {
     DbSet<PlantEntity> Plants { get; }
+    DbSet<PlantObservationEntity> PlantObservations { get; }
 }

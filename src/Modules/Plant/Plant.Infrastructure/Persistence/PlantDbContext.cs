@@ -11,6 +11,7 @@ public sealed class PlantDbContext : BaseDbContext, IPlantDbContext
     : base(options) { }
 
     public DbSet<PlantEntity> Plants => Set<PlantEntity>();
+    public DbSet<PlantObservationEntity> PlantObservations => Set<PlantObservationEntity>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
