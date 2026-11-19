@@ -1,5 +1,7 @@
 # PlantManagement Documentation
 
+PlantManagement is a minimum viable product (MVP). Current development focuses on the **Plant** and **Propagation** modules.
+
 For build commands and contribution guidelines, see [Repository Guidelines](../AGENTS.md).
 
 ## Guides for AI agents
