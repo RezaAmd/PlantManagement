@@ -3,27 +3,28 @@
 public enum PropagationRecordType : byte
 {
     /// <summary>
-    /// فعالیت انجام‌شده
+    /// Performed activity record
     /// </summary>
     Activity = 5,
 
     /// <summary>
-    /// مشاهده
+    /// Observation record
     /// </summary>
     Observation = 10,
 
     /// <summary>
-    /// آزمایش
+    /// Experiment record
     /// </summary>
     Experiment = 15,
 
     /// <summary>
-    /// نتیجه
+    /// Result record
     /// </summary>
     Result = 20,
 
     /// <summary>
-    /// یادداشت
+    /// General note or comment
     /// </summary>
     Note = 25
 }
+

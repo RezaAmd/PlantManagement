@@ -3,42 +3,42 @@
 public enum PropagationQuantityRecordType : byte
 {
     /// <summary>
-    /// تعداد اولیه
+    /// Initial quantity
     /// </summary>
     Initial = 1,
-    
+
     /// <summary>
-    /// اضافه‌شدن به جمعیت
+    /// Quantity added to the population
     /// </summary>
     Added = 2,
 
     /// <summary>
-    /// کاهش تعداد
+    /// Quantity decreased
     /// </summary>
     Decreased = 3,
 
     /// <summary>
-    /// تلفات طبیعی
+    /// Natural loss or mortality
     /// </summary>
     NaturalLoss = 4,
 
     /// <summary>
-    /// حذف عمدی
+    /// Intentional removal
     /// </summary>
     Removed = 5,
 
     /// <summary>
-    /// ورود از فرآیند دیگر
+    /// Transferred in from another process or batch
     /// </summary>
     TransferredIn = 6,
 
     /// <summary>
-    /// خروج به فرآیند دیگر
+    /// Transferred out to another process or batch
     /// </summary>
     TransferredOut = 7,
 
     /// <summary>
-    /// اصلاح تعداد
+    /// Manual quantity correction or adjustment
     /// </summary>
     Adjustment = 8
 }
