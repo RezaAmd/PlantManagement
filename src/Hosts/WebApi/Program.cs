@@ -10,6 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 //builder.Services
 //    .AddScoped<IHttpUserContext, HttpUserContext>();
 
+builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new OpenApiInfo
@@ -44,5 +45,8 @@ app.UseHttpsRedirection();
 
 app.MapPlantsEndpoint();
 app.MapPropagationBatchEndpoints();
+
+await app.Services.MigratePlantDatabaseAsync();
+await app.Services.MigratePropagationDatabaseAsync();
 
 await app.RunAsync();

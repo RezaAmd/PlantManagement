@@ -4,15 +4,20 @@
 
 PlantManagement is a .NET 10 modular monolith. Work in the module that owns the feature under `src/Modules/`. In Plant and Propagation, put entities in `Domain`, DTOs in `Contract`, commands and queries in `Application`, and EF Core contexts and service registration in `Infrastructure`. Keep each request beside its handler, as in `Plant.Application/Plants/Commands/Add/`.
 
+Database mappings live in each infrastructure project's `Persistence/Configurations/` directory. Plant uses the `plant` schema and Propagation uses the `propagation` schema in one SQL Server database.
+
 Use `src/BuildingBlocks/SharedKernel.*` for abstractions or behavior shared across modules, such as the mediator and exception middleware. API routes live in `src/Hosts/WebApi/Endpoints/`. MVC controllers, Razor views, and static assets live under `src/Hosts/WebApplicationMvc/` in `Controllers/`, `Views/`, and `wwwroot/`, respectively.
 
 ## Build and Run
 
-Run these commands from the repository root with the .NET 10 SDK:
+Run these commands from the repository root with the .NET 10 SDK and SQL Server LocalDB:
 
+- `dotnet tool restore` installs the pinned EF Core CLI.
 - `dotnet build PlantManagement.slnx` restores dependencies and compiles the solution.
-- `dotnet run --project src/Hosts/WebApi` starts the API. Open `/swagger` on the reported address to exercise endpoints.
+- `dotnet run --project src/Hosts/WebApi` starts the API and applies pending Plant and Propagation migrations. Open `/swagger` on the reported address to exercise endpoints.
 - `dotnet run --project src/Hosts/WebApplicationMvc` starts the MVC host.
+
+The default connection points to LocalDB database `PlantManagement`. Override it with `ConnectionStrings__DefaultConnection`.
 
 ## Coding Style and Naming
 
@@ -20,7 +25,7 @@ Use four spaces for C# indentation, file-scoped namespaces, and braces on separa
 
 ## Testing
 
-The solution has no test projects, prescribed test framework, or coverage threshold. Build the solution and exercise the changed behavior. For a plant creation change, submit a plant through `POST /v1/plants`, then verify it appears in `GET /v1/plants` before restarting the host: the Plant module uses an in-memory database.
+The solution has no test projects, prescribed test framework, or coverage threshold. Build the solution and exercise the changed behavior. For persistence changes, create a record, restart the host, and verify the record remains. Detailed database commands are in `docs/verification.md`.
 
 ## Commits and Pull Requests
 

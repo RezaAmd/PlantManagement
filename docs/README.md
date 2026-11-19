@@ -6,6 +6,7 @@ For build commands and contribution guidelines, see [Repository Guidelines](../A
 
 ## Guides for AI agents
 
+- [MVP scope](mvp-scope.md): the four initial user flows and their acceptance criteria.
 - [Working on a task](agent-workflow.md): what to check before editing and before handing work back.
 - [Module rules](module-rules.md): where to put a change, with a Plant example.
 - [Verification](verification.md): how to check code and documentation changes.

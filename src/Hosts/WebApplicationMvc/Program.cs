@@ -29,5 +29,6 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
+await app.Services.MigratePlantDatabaseAsync();
 
 app.Run();

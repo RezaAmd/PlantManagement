@@ -14,14 +14,13 @@ public static class DependencyInjection
     {
         services.AddPlantApplicationServices(configuration);
 
-        //string? connectionString = configuration.GetConnectionString("DefaultConnection");
-        //ArgumentException.ThrowIfNullOrWhiteSpace(connectionString);
+        string? connectionString = configuration.GetConnectionString("DefaultConnection");
+        ArgumentException.ThrowIfNullOrWhiteSpace(connectionString);
 
         services.AddDbContext<PlantDbContext>(options =>
         {
-            //options.UseSqlServer(connectionString);
-
-            options.UseInMemoryDatabase("plant-module");
+            options.UseSqlServer(connectionString, sqlServerOptions =>
+                sqlServerOptions.MigrationsHistoryTable("__EFMigrationsHistory", "plant"));
         });
 
         services.AddScoped<IPlantDbContext, PlantDbContext>();
@@ -29,5 +28,15 @@ public static class DependencyInjection
         services.AddCustomMediator(typeof(AddPlantCommand).Assembly);
 
         return services;
+    }
+
+    public static async Task MigratePlantDatabaseAsync(
+        this IServiceProvider services,
+        CancellationToken cancellationToken = default)
+    {
+        await using AsyncServiceScope scope = services.CreateAsyncScope();
+        PlantDbContext context = scope.ServiceProvider.GetRequiredService<PlantDbContext>();
+
+        await context.Database.MigrateAsync(cancellationToken);
     }
 }

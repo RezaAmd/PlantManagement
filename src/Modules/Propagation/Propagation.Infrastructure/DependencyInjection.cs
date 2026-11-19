@@ -12,13 +12,13 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddPropagationModule(this IServiceCollection services, IConfiguration configuration)
     {
-        //string? connectionString = configuration.GetConnectionString("DefaultConnection");
-        //ArgumentException.ThrowIfNullOrWhiteSpace(connectionString);
+        string? connectionString = configuration.GetConnectionString("DefaultConnection");
+        ArgumentException.ThrowIfNullOrWhiteSpace(connectionString);
 
         services.AddDbContext<PropagationDbContext>(options =>
         {
-            //options.UseSqlServer(connectionString);
-            options.UseInMemoryDatabase("propagation-module");
+            options.UseSqlServer(connectionString, sqlServerOptions =>
+                sqlServerOptions.MigrationsHistoryTable("__EFMigrationsHistory", "propagation"));
         });
 
         services.AddScoped<IPropagationDbContext, PropagationDbContext>();
@@ -26,5 +26,15 @@ public static class DependencyInjection
         services.AddCustomMediator(typeof(AddPropagationBatchesCommand).Assembly);
 
         return services;
+    }
+
+    public static async Task MigratePropagationDatabaseAsync(
+        this IServiceProvider services,
+        CancellationToken cancellationToken = default)
+    {
+        await using AsyncServiceScope scope = services.CreateAsyncScope();
+        PropagationDbContext context = scope.ServiceProvider.GetRequiredService<PropagationDbContext>();
+
+        await context.Database.MigrateAsync(cancellationToken);
     }
 }
