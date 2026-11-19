@@ -1,7 +1,7 @@
 namespace Plant.Domain;
 
 /// <summary>
-/// نمونه فیزیکی و مستقل یک گیاه در مجموعه.
+/// A physical, independent specimen of a plant in a collection.
 /// </summary>
 public class PlantEntity : BaseEntity
 {
