@@ -1,0 +1,68 @@
+@model Plant.Contract.Plants.Models.PlantDto
+@{
+    ViewData["Title"] = "مشاهده‌های گیاه";
+}
+
+<section class="observation-page mx-auto my-4" aria-labelledby="plant-name">
+    <a class="text-decoration-none" asp-action="Index">→ بازگشت به گیاهان</a>
+    <header class="plant-summary rounded-4 p-4 mt-3 mb-4">
+        <p class="small mb-2">دفتر گیاهان</p>
+        <h1 id="plant-name" dir="auto">@Model.Name</h1>
+        <bdi dir="ltr" class="fst-italic">@Model.ScientificName</bdi>
+        @if (!string.IsNullOrWhiteSpace(Model.Description))
+        {
+            <p class="mt-3 mb-0" dir="auto">@Model.Description</p>
+        }
+    </header>
+
+    <section class="card rounded-4 shadow-sm" aria-labelledby="observations-heading">
+        <header class="card-header bg-transparent p-3">
+            <h2 class="h5 mb-1" id="observations-heading">تاریخچهٔ مشاهده‌ها</h2>
+            <p class="small text-body-secondary mb-0">تغییرات و اندازه‌گیری‌های گیاه را اینجا ثبت کنید.</p>
+        </header>
+        <div class="p-3">
+            <p id="observationStatus" class="text-body-secondary mb-0" role="status">در حال دریافت مشاهده‌ها…</p>
+            <button id="retryObservations" class="btn-outline theme-secondary d-none mt-2" type="button">تلاش دوباره</button>
+            <div id="observationHistory" class="observation-history d-none" tabindex="0" role="region" aria-labelledby="observations-heading">
+                <ol id="observationList" class="list-unstyled d-grid gap-3 mb-0"
+                    data-url="@Url.Action("ObservationList", new { id = Model.Id })"></ol>
+            </div>
+        </div>
+        <footer class="card-footer bg-transparent p-3 d-flex justify-content-end">
+            <button class="btn-solid theme-success" type="button" data-bs-toggle="dialog" data-bs-target="#addObservationDialog">+ ثبت مشاهده</button>
+        </footer>
+    </section>
+</section>
+
+<dialog class="dialog" id="addObservationDialog" aria-labelledby="add-observation-heading">
+    <div class="dialog-header">
+        <h2 class="dialog-title" id="add-observation-heading">ثبت مشاهدهٔ جدید</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="بستن"></button>
+    </div>
+    <form id="addObservationForm" asp-action="AddObservation" asp-route-id="@Model.Id" method="post">
+        <div class="dialog-body">
+            <p id="saveObservationError" class="alert theme-danger d-none" role="alert"></p>
+            <label class="form-label" for="observationNote">متن مشاهده</label>
+            <textarea class="form-control mb-3" name="Note" id="observationNote" rows="4"
+                      maxlength="1000" required autofocus placeholder="مثلاً امروز اولین برگ جدید را دیدم."></textarea>
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <label class="form-label" for="observationValue">مقدار (اختیاری)</label>
+                    <input class="form-control" name="Value" id="observationValue" type="number" step="0.0001" dir="ltr" />
+                </div>
+                <div class="col-sm-6">
+                    <label class="form-label" for="observationUnit">واحد (اختیاری)</label>
+                    <input class="form-control" name="Unit" id="observationUnit" maxlength="50" placeholder="مثلاً سانتی‌متر" />
+                </div>
+            </div>
+        </div>
+        <div class="dialog-footer">
+            <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">انصراف</button>
+            <button class="btn-solid theme-success" type="submit">ذخیرهٔ مشاهده</button>
+        </div>
+    </form>
+</dialog>
+
+@section Scripts {
+    <script src="~/js/plant-observations.js" asp-append-version="true"></script>
+}

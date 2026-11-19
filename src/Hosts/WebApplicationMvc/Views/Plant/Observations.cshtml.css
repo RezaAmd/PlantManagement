@@ -1,0 +1,15 @@
+.observation-page {
+    max-width: 52rem;
+}
+
+.plant-summary {
+    background: #eaf5ed;
+    color: #173d2c;
+    overflow-wrap: anywhere;
+}
+
+.observation-history {
+    max-height: min(55vh, 28rem);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+}
