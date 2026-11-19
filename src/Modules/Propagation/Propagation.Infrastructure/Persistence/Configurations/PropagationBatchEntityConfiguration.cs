@@ -26,6 +26,10 @@ internal sealed class PropagationBatchEntityConfiguration : IEntityTypeConfigura
         builder.Property(batch => batch.CreatedAt)
             .IsRequired();
 
+        builder.Property(batch => batch.ParentPlantSnapshot)
+            .HasMaxLength(500)
+            .IsRequired(false);
+
         builder.HasMany(batch => batch.Stages)
             .WithOne()
             .HasForeignKey(stage => stage.BatchId)

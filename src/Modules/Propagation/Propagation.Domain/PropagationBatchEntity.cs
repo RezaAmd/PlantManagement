@@ -11,6 +11,12 @@ public class PropagationBatchEntity : BaseEntity
     public long? StartedAt { get; set; }
     public long CreatedAt { get; set; }
 
+    /// <summary>
+    /// Snapshot of parent plant identifier or key attributes at propagation time
+    /// to preserve historical state even if the parent PlantEntity changes later.
+    /// </summary>
+    public string? ParentPlantSnapshot { get; set; }
+
     public ICollection<PropagationStageEntity> Stages { get; set; } = [];
 
     protected PropagationBatchEntity() { }
