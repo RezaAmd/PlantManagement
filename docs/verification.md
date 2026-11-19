@@ -3,7 +3,7 @@
 - **C# changes:** Run `dotnet build PlantManagement.slnx` from the repository root.
 - **Database:** Install SQL Server LocalDB, run `dotnet tool restore`, then use the two migration commands below after model changes. Both hosts apply pending migrations on startup.
 - **API changes:** Start `dotnet run --project src/Hosts/WebApi` and exercise the affected route through `/swagger`. Create a record, restart the host, and confirm a GET returns it.
-- **MVC changes:** Start `dotnet run --project src/Hosts/WebApplicationMvc` and open the affected page. Check the user action you changed.
+- **MVC changes:** Start `dotnet run --project src/Hosts/WebApplicationMvc` and exercise the changed action. Verify that labels and validation messages are in Persian (فارسی) and that navigation and form fields follow the right-to-left (RTL) layout.
 - **Documentation changes:** Check relative links. For new pages, add a link in [the docs index](README.md) and include the file in the solution's `docs` folder.
 
 ## Migrations

@@ -8,6 +8,8 @@ Database mappings live in each infrastructure project's `Persistence/Configurati
 
 Use `src/BuildingBlocks/SharedKernel.*` for abstractions or behavior shared across modules, such as the mediator and exception middleware. API routes live in `src/Hosts/WebApi/Endpoints/`. MVC controllers, Razor views, and static assets live under `src/Hosts/WebApplicationMvc/` in `Controllers/`, `Views/`, and `wwwroot/`, respectively.
 
+The `WebApplicationMvc` user interface is Persian (فارسی) and uses a right-to-left (RTL) layout. Write labels, buttons, and validation messages in Persian. Use `lang="fa"` and `dir="rtl"` on the shared layout's root HTML element so pages inherit both settings.
+
 ## Build and Run
 
 Run these commands from the repository root with the .NET 10 SDK and SQL Server LocalDB:
