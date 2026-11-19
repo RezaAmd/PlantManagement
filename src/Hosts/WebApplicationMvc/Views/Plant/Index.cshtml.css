@@ -1,0 +1,34 @@
+.plant-collection { color: #193930; font-family: Tahoma, sans-serif; line-height: 1.7; }
+.collection-header {
+    padding: clamp(1.35rem, 4vw, 3rem);
+    border-radius: 1.25rem;
+    background: linear-gradient(120deg, #214f44, #13372f);
+    color: #f4faf4;
+}
+.collection-label { margin: 0 0 .35rem; color: #c0e4c7; font-size: .85rem; }
+.collection-header h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+.collection-subtitle, .empty-collection h2 { font-size: 1.25rem; }
+.collection-subtitle { margin: 2rem 0 1rem; }
+.leaf-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #e7f2e8;
+    color: #29583b;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.empty-collection, .plant-card { border: 1px solid #d6e4da; border-radius: 1rem; }
+.empty-collection {
+    margin-block-start: 1.25rem;
+    padding: clamp(2rem, 6vw, 4rem) 1rem;
+    background: #f7faf6;
+}
+.empty-collection .leaf-mark { margin-block-end: 1rem; }
+.plant-card { overflow-wrap: anywhere; }
+.plant-identity { min-width: 0; }
+.plant-identity h3 { margin: 0; font-size: 1.1rem; }
+.scientific-name { color: #48615a; font-style: italic; }
+.plant-note { margin: 1rem 0 0; padding-block-start: .75rem; border-block-start: 1px solid #e0eae2; white-space: pre-line; }

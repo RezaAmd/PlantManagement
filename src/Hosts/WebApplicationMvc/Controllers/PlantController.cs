@@ -1,11 +1,15 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
+using Plant.Application.Plants.Queries.GetPlantList;
+using SharedKernel.Application.Mediator;
 
 namespace WebApplicationMvc.Controllers;
 
-public class PlantController : Controller
+public class PlantController(IMediator mediator) : Controller
 {
-    public IActionResult Index()
+    [HttpGet]
+    public async Task<IActionResult> Index(CancellationToken cancellationToken)
     {
-        return View();
+        var plants = await mediator.Send(new GetPlantListQuery(), cancellationToken);
+        return View(plants.ToList());
     }
 }

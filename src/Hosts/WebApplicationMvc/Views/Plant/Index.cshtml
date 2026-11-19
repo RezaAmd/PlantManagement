@@ -1,80 +1,53 @@
-﻿@{
+@model IReadOnlyList<Plant.Contract.Plants.Models.PlantDto>
+@{
     ViewData["Title"] = "گیاهان من";
 }
-
-
-<div>
-    <div class="d-flex justify-content-between">
+<section class="plant-collection my-4" aria-labelledby="plants-heading">
+    <header class="collection-header d-flex flex-wrap align-items-center justify-content-between gap-3">
         <div>
-            <h4>لیست گیاهان من</h4>
+            <p class="collection-label">دفتر گیاهان</p>
+            <h1 id="plants-heading">گیاهان من</h1>
+            <p class="mb-0">نام‌ها و یادداشت‌های گیاهان خود را اینجا نگه دارید.</p>
         </div>
-        <div>
-            <button class="btn btn-sm btn-primary" type="button" data-bs-toggle="dialog" data-bs-target="#addPlantDialog">گیاه جدید</button>
+        @if (Model.Count > 0)
+        {
+            <button class="btn-solid theme-success" type="button" data-bs-toggle="dialog" data-bs-target="#addPlantDialog">افزودن گیاه</button>
+        }
+    </header>
+    @if (Model.Count == 0)
+    {
+        <div class="empty-collection text-center">
+            <span class="leaf-mark"><partial name="_LeafMark" /></span>
+            <h2>هنوز گیاهی ثبت نکرده‌اید</h2>
+            <p>برای شروع، نام و نام علمی اولین گیاه خود را وارد کنید.</p>
+            <button class="btn-solid theme-success" type="button" data-bs-toggle="dialog" data-bs-target="#addPlantDialog">افزودن اولین گیاه</button>
         </div>
-    </div>
-    <table class="table table-striped table-borderless">
-        <thead>
-            <tr>
-                <th>نام</th>
-                <th>جنسیت</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td></td>
-                <td></td>
-                <td></td>
-            </tr>
-        </tbody>
-    </table>
-</div>
-
-<button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#exampleDialog">
-    Open dialog
-</button>
-<dialog class="dialog" id="exampleDialog">
-    <div class="dialog-header">
-        <h1 class="dialog-title">Dialog title</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
-    </div>
-    <div class="dialog-body">
-        <p>This is a native dialog element. It uses the browser’s built-in modal behavior for accessibility and focus management.</p>
-    </div>
-    <div class="dialog-footer">
-        <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Close</button>
-        <button type="button" class="btn-solid theme-primary">Save changes</button>
-    </div>
-</dialog>
-
-
-<dialog class="dialog" id="addPlantDialog">
-    <div class="dialog-header">
-        <h1 class="dialog-title">گیاه جدید</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
-    </div>
-    <div class="dialog-body">
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-md-6 mb-3">
-                    <label class="mb-1">نام</label>
-                    <input type="text" class="form-control" id="Name" placeholder="پتوس" />
-                </div>
-                <div class="col-sm-6 mb-3">
-                    <label class="mb-1">نام علمی</label>
-                    <input type="text" class="form-control" dir="ltr" id="ScientificName" style="text-align: left;" placeholder="Epipremnum aureum" />
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-12 mb-3">
-                    <label class="mb-1">توضیحات</label>
-                    <textarea class="form-control" rows="3"></textarea>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="dialog-footer">
-        <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">بستن</button>
-        <button type="button" class="btn-solid theme-primary">افزودن</button>
-    </div>
-</dialog>
+    }
+    else
+    {
+        <h2 class="collection-subtitle">مجموعه من</h2>
+        <ul class="row g-3 list-unstyled" role="list">
+            @foreach (var plant in Model)
+            {
+                <li class="col-12 col-md-6 col-xl-4">
+                    <article class="plant-card card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="leaf-mark"><partial name="_LeafMark" /></span>
+                                <div class="plant-identity">
+                                    <h3 dir="auto">@plant.Name</h3>
+                                    <bdi class="scientific-name" dir="ltr">@plant.ScientificName</bdi>
+                                </div>
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(plant.Description))
+                            {
+                                <p class="plant-note" dir="auto">@plant.Description</p>
+                            }
+                        </div>
+                    </article>
+                </li>
+            }
+        </ul>
+    }
+</section>
+<partial name="_AddPlantDialog" />
