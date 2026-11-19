@@ -1,6 +1,9 @@
 <Solution>
   <Folder Name="/docs/">
     <File Path="docs/README.md" />
+    <File Path="docs/agent-workflow.md" />
+    <File Path="docs/module-rules.md" />
+    <File Path="docs/verification.md" />
   </Folder>
   <Folder Name="/src/" />
   <Folder Name="/src/BuildingBlocks/">

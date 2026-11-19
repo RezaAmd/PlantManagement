@@ -2,6 +2,12 @@
 
 For build commands and contribution guidelines, see [Repository Guidelines](../AGENTS.md).
 
+## Guides for AI agents
+
+- [Working on a task](agent-workflow.md): what to check before editing and before handing work back.
+- [Module rules](module-rules.md): where to put a change, with a Plant example.
+- [Verification](verification.md): how to check code and documentation changes.
+
 ## Adding a document
 
 1. Save the new Markdown file in the repository's `docs/` directory.
