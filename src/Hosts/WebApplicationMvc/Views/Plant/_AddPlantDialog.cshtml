@@ -3,28 +3,32 @@
         <h1 class="dialog-title">گیاه جدید</h1>
         <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
     </div>
-    <div class="dialog-body">
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-md-6 mb-3">
-                    <label class="mb-1">نام</label>
-                    <input type="text" class="form-control" id="Name" placeholder="پتوس" />
+    <form id="addPlantForm" asp-controller="Plant" asp-action="Add" method="post">
+        <div class="dialog-body">
+            <div class="container-fluid">
+                <div class="alert d-none" id="addPlantMessage" role="status" aria-live="polite"></div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="mb-1" for="Name">نام</label>
+                        <input type="text" class="form-control" id="Name" name="Name" placeholder="پتوس" required />
+                    </div>
+                    <div class="col-sm-6 mb-3">
+                        <label class="mb-1" for="ScientificName">نام علمی</label>
+                        <input type="text" class="form-control" dir="ltr" id="ScientificName" name="ScientificName" style="text-align: left;" placeholder="Epipremnum aureum" required />
+                    </div>
                 </div>
-                <div class="col-sm-6 mb-3">
-                    <label class="mb-1">نام علمی</label>
-                    <input type="text" class="form-control" dir="ltr" id="ScientificName" style="text-align: left;" placeholder="Epipremnum aureum" />
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-12 mb-3">
-                    <label class="mb-1">توضیحات</label>
-                    <textarea class="form-control" rows="3"></textarea>
+                <div class="row">
+                    <div class="col-12 mb-3">
+                        <label class="mb-1" for="Description">توضیحات</label>
+                        <textarea class="form-control" rows="3" id="Description" name="Description"></textarea>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-    <div class="dialog-footer">
-        <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">بستن</button>
-        <button type="button" class="btn-solid theme-primary">افزودن</button>
-    </div>
+        <div class="dialog-footer">
+            <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">بستن</button>
+            <button type="submit" class="btn-solid theme-primary" id="addPlantSubmit">افزودن</button>
+        </div>
+        @Html.AntiForgeryToken()
+    </form>
 </dialog>
