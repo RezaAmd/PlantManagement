@@ -213,29 +213,37 @@
     </section>
 </div>
 
-<dialog id="editor" aria-labelledby="editorTitle" class="prop-dialog timeline-dialog">
-    <form id="timelineForm" method="post" data-stage-url="@Url.Action("EditStage")" data-record-url="@Url.Action("EditRecord")">
-        @Html.AntiForgeryToken()
-        <div class="prop-dialog-header">
-            <div>
-                <div class="prop-eyebrow">مدیریت مرحله و گزارش</div>
-                <h2 id="editorTitle" class="h5 mb-0"></h2>
-            </div>
-            <button type="button" class="btn-close" id="cancelTimeline" aria-label="بستن"></button>
-        </div>
+<dialog id="editor" class="dialog not-prose" aria-labelledby="editorTitle">
 
-        <div class="prop-dialog-body">
+    <div class="dialog-header">
+
+        <div>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+            <h1 id="editorTitle" class="dialog-title h5 mb-0"></h1>
+        </div>
+    </div>
+
+    <div class="dialog-body">
+        <form id="timelineForm" method="post"
+              data-stage-url="@Url.Action("EditStage")"
+              data-record-url="@Url.Action("EditRecord")">
+
+            @Html.AntiForgeryToken()
+
             <input type="hidden" name="BatchId" value="@Model.Batch.Id" />
             <input type="hidden" name="StageId" />
             <input type="hidden" name="RecordId" />
             <input type="hidden" name="Operation" />
+
             <p id="confirmation" class="text-danger"></p>
 
             <fieldset id="fields" class="border-0 p-0 m-0">
                 <div class="mb-3">
                     <label class="form-label" for="timelineTitle">عنوان</label>
-                    <input id="timelineTitle" class="form-control" name="Title" required maxlength="200" />
+                    <input id="timelineTitle" class="form-control"
+                           name="Title" required maxlength="200" />
                 </div>
+
                 <div id="typeField" class="mb-3">
                     <label class="form-label" for="recordType">نوع گزارش</label>
                     <select id="recordType" name="Type" class="form-select">
@@ -245,20 +253,48 @@
                         }
                     </select>
                 </div>
+
                 <div class="mb-3">
-                    <label class="form-label" for="timelineDescription">توضیحات <span class="prop-optional">اختیاری</span></label>
-                    <textarea id="timelineDescription" class="form-control" name="Description"
+                    <label class="form-label" for="timelineDescription">
+                        توضیحات <span class="prop-optional">اختیاری</span>
+                    </label>
+                    <textarea id="timelineDescription"
+                              class="form-control"
+                              name="Description"
                               maxlength="2000" rows="4"></textarea>
                 </div>
             </fieldset>
 
-            <p class="text-danger mb-2" role="alert" id="editorError"></p>
-            <div class="prop-dialog-actions">
-                <button class="btn btn-primary prop-primary-btn" id="submitTimeline">ذخیره</button>
-                <button type="button" class="btn btn-light" id="cancelTimelineSecondary">انصراف</button>
+            <p class="text-danger mb-0" role="alert" id="editorError"></p>
+        </form>
+    </div>
+
+    <div class="dialog-footer">
+        <button class="btn-solid theme-primary"
+                id="submitTimeline"
+                type="submit"
+                form="timelineForm">
+            ذخیره
+        </button>
+
+        <button type="button"
+                class="btn-solid theme-secondary"
+                data-bs-dismiss="dialog"
+                id="cancelTimelineSecondary">
+            انصراف
+        </button>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div class="toast" id="dialogToast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-body">
+                Toast inside a dialog!
+                <div class="mt-2 pt-2 border-top">
+                    <button type="button" class="btn-solid theme-primary btn-sm" data-bs-dismiss="toast">Close</button>
+                </div>
             </div>
         </div>
-    </form>
+    </div>
 </dialog>
 
 @section Styles {
@@ -266,18 +302,5 @@
 }
 
 @section Scripts {
-    <script src="~/js/propagation-details.js" asp-append-version="true" defer></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const editor = document.getElementById('editor');
-            const cancelPrimary = document.getElementById('cancelTimeline');
-            const cancelSecondary = document.getElementById('cancelTimelineSecondary');
-            [cancelPrimary, cancelSecondary].forEach(button => {
-                button?.addEventListener('click', () => editor?.close());
-            });
-            editor?.addEventListener('click', event => {
-                if (event.target === editor) editor.close();
-            });
-        });
-    </script>
+    <script type="module" src="~/js/propagation-details.js" asp-append-version="true" defer></script>
 }

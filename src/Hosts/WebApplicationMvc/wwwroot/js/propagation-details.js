@@ -1,13 +1,16 @@
+import { Dialog } from '/lib/bootstrap/dist/js/bootstrap.bundle.min.js';
+
 (() => {
     const dialog = document.getElementById('editor');
+    const dialogInstance = Dialog.getOrCreateInstance(dialog);
     const form = document.getElementById('timelineForm');
     const fields = document.getElementById('fields');
     const submit = document.getElementById('submitTimeline');
-    const cancel = document.getElementById('cancelTimeline');
+    const cancel = document.getElementById('cancelTimelineSecondary');
     const error = document.getElementById('editorError');
     const inputs = form.elements;
 
-    document.getElementById('timeline').addEventListener('click', event => {
+    document.addEventListener('click', event => {
         const button = event.target.closest('button[data-op]');
         if (!button) return;
         const { kind, op, title, description, type } = button.dataset;
@@ -17,7 +20,7 @@
         form.action = record ? form.dataset.recordUrl : form.dataset.stageUrl;
         inputs.Operation.value = op;
         for (const [input, value] of [[inputs.StageId, button.closest('[data-stage]')?.dataset.stage],
-                                      [inputs.RecordId, button.closest('[data-record]')?.dataset.record]]) {
+        [inputs.RecordId, button.closest('[data-record]')?.dataset.record]]) {
             input.disabled = !value;
             input.value = value || '';
         }
@@ -36,11 +39,11 @@
         submit.classList.toggle('btn-danger', op === 'Delete');
         submit.classList.toggle('btn-primary', op !== 'Delete');
         submit.textContent = editing ? 'ذخیره' : button.textContent;
-        dialog.showModal();
+        //dialog.show();
+        dialogInstance.show();
         (editing ? inputs.Title : cancel).focus();
     });
-    cancel.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('cancel', event => { if (submit.disabled) event.preventDefault(); });
+    // dialog.addEventListener('cancel', event => { if (submit.disabled) event.preventDefault(); });
     form.addEventListener('submit', async event => {
         event.preventDefault();
         if (submit.disabled) return;

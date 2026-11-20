@@ -236,3 +236,87 @@
     .propagation-page *::before,
     .propagation-page *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* Propagation Dialog */
+
+.timeline-dialog {
+    width: min(560px, calc(100% - 32px));
+    max-width: 560px;
+    max-height: min(85dvh, 760px);
+    padding: 0;
+    margin: auto;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 24px;
+    background: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    box-shadow: var(--bs-box-shadow-lg);
+    overflow: hidden;
+}
+
+    .timeline-dialog::backdrop {
+        background: rgb(20 35 28 / 45%);
+        backdrop-filter: blur(3px);
+    }
+
+    .timeline-dialog .dialog-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 20px;
+        border-bottom: 1px solid var(--bs-border-color);
+    }
+
+    .timeline-dialog .dialog-title {
+        color: var(--bs-emphasis-color);
+        font-weight: 700;
+    }
+
+    .timeline-dialog form {
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .timeline-dialog .dialog-body {
+        padding: 20px;
+        overflow-y: auto;
+    }
+
+    .timeline-dialog .dialog-footer {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 20px;
+        border-top: 1px solid var(--bs-border-color);
+    }
+
+    .timeline-dialog .form-control,
+    .timeline-dialog .form-select {
+        min-height: 44px;
+    }
+
+    .timeline-dialog textarea.form-control {
+        min-height: 110px;
+    }
+
+@media (max-width: 575.98px) {
+    .timeline-dialog {
+        width: calc(100% - 20px);
+        max-height: 90dvh;
+        border-radius: 20px;
+    }
+
+        .timeline-dialog .dialog-header,
+        .timeline-dialog .dialog-body {
+            padding: 16px;
+        }
+
+        .timeline-dialog .dialog-footer {
+            padding: 12px 16px;
+        }
+
+            .timeline-dialog .dialog-footer button {
+                flex: 1;
+            }
+}
