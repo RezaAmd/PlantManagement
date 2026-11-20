@@ -1,33 +1,44 @@
-<dialog class="dialog" id="addPlantDialog">
-    <div class="dialog-header">
-        <h1 class="dialog-title">گیاه جدید</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+<dialog class="plant-dialog" id="addPlantDialog" aria-labelledby="add-plant-heading">
+    <div class="plant-dialog-header">
+        <div>
+            <p class="plant-eyebrow mb-1">دفتر گیاهان</p>
+            <h2 class="plant-dialog-title" id="add-plant-heading">گیاه جدید</h2>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="بستن"></button>
     </div>
+
     <form id="addPlantForm" asp-controller="Plant" asp-action="Add" method="post">
-        <div class="dialog-body">
-            <div class="container-fluid">
-                <div class="alert d-none" id="addPlantMessage" role="status" aria-live="polite"></div>
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label class="mb-1" for="Name">نام</label>
-                        <input type="text" class="form-control" id="Name" name="Name" placeholder="پتوس" required />
-                    </div>
-                    <div class="col-sm-6 mb-3">
-                        <label class="mb-1" for="ScientificName">نام علمی</label>
-                        <input type="text" class="form-control" dir="ltr" id="ScientificName" name="ScientificName" style="text-align: left;" placeholder="Epipremnum aureum" required />
-                    </div>
+        <div class="plant-dialog-body">
+            <div class="alert d-none" id="addPlantMessage" role="status" aria-live="polite"></div>
+
+            <div class="row g-3">
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="Name">نام گیاه</label>
+                    <input type="text" class="form-control" id="Name" name="Name"
+                           placeholder="مثلاً پتوس" maxlength="200" required />
                 </div>
-                <div class="row">
-                    <div class="col-12 mb-3">
-                        <label class="mb-1" for="Description">توضیحات</label>
-                        <textarea class="form-control" rows="3" id="Description" name="Description"></textarea>
-                    </div>
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="ScientificName">نام علمی</label>
+                    <input type="text" class="form-control plant-ltr-input" dir="ltr"
+                           id="ScientificName" name="ScientificName"
+                           placeholder="Epipremnum aureum" maxlength="200" required />
+                </div>
+                <div class="col-12">
+                    <label class="form-label" for="Description">
+                        توضیحات <span class="plant-optional">اختیاری</span>
+                    </label>
+                    <textarea class="form-control" rows="4" id="Description" name="Description"
+                              maxlength="2000" placeholder="نکته‌ای درباره این گیاه بنویسید…"></textarea>
                 </div>
             </div>
         </div>
-        <div class="dialog-footer">
-            <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">بستن</button>
-            <button type="submit" class="btn-solid theme-primary" id="addPlantSubmit">افزودن</button>
+
+        <div class="plant-dialog-footer">
+            <button type="button" class="btn plant-btn-light" data-bs-dismiss="dialog">انصراف</button>
+            <button type="submit" class="btn plant-btn-primary" id="addPlantSubmit">
+                <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>
+                افزودن گیاه
+            </button>
         </div>
         @Html.AntiForgeryToken()
     </form>

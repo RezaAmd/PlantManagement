@@ -1,0 +1,96 @@
+/* Plant pages — aligned with the calm propagation UI. Load after Bootstrap. */
+.plant-collection,
+.observation-page {
+    --plant-ink: #263b35;
+    --plant-muted: #788780;
+    --plant-line: #e8eee9;
+    --plant-surface: #fff;
+    --plant-canvas: #f7faf7;
+    --plant-green: #397b5d;
+    --plant-green-dark: #2f684e;
+    --plant-green-soft: #edf5ef;
+    --plant-sage: #dcebe0;
+    color: var(--plant-ink);
+    direction: rtl;
+}
+.plant-collection { line-height: 1.75; }
+.plant-page-header { min-height: 76px; }
+.plant-eyebrow { color: var(--plant-green); font-size: .75rem; font-weight: 700; }
+.plant-page-title { color: var(--plant-ink); font-size: clamp(1.4rem, 2.5vw, 1.9rem); font-weight: 750; letter-spacing: -.035em; }
+.plant-page-subtitle { color: var(--plant-muted); font-size: .9rem; }
+.plant-section-title { color: var(--plant-ink); font-size: 1.1rem; font-weight: 700; }
+.plant-count { background: var(--plant-green-soft); border-radius: 999px; color: var(--plant-green-dark); font-size: .75rem; padding: .3rem .7rem; }
+.plant-collection .btn,
+.observation-page .btn { border-radius: .8rem; font-weight: 650; padding: .62rem .95rem; }
+.plant-btn-primary { background: var(--plant-green); border: 1px solid var(--plant-green); color: #fff; box-shadow: 0 3px 10px rgb(57 123 93 / 12%); }
+.plant-btn-primary:hover,
+.plant-btn-primary:focus { background: var(--plant-green-dark); border-color: var(--plant-green-dark); color: #fff; }
+.plant-btn-light { background: #fff; border: 1px solid var(--plant-line); color: #58675e; }
+.plant-btn-light:hover { background: var(--plant-canvas); border-color: #d6e3d8; color: var(--plant-ink); }
+.plant-leaf-mark { align-items: center; background: var(--plant-green-soft); border-radius: .9rem; color: var(--plant-green); display: inline-flex; flex: 0 0 auto; height: 3.15rem; justify-content: center; width: 3.15rem; }
+.plant-leaf-mark svg { height: 1.75rem; width: 1.75rem; }
+.plant-card { background: var(--plant-surface); border: 1px solid var(--plant-line); border-radius: 1.05rem; min-width: 0; overflow: hidden; transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.plant-card:hover { border-color: #cbded0; box-shadow: 0 10px 28px rgb(39 73 53 / 6%); transform: translateY(-2px); }
+.plant-card-body { display: flex; flex-direction: column; height: 100%; padding: 1.15rem; }
+.plant-identity { min-width: 0; }
+.plant-identity h3 { color: var(--plant-ink); font-size: 1.05rem; font-weight: 750; margin: 0 0 .2rem; overflow-wrap: anywhere; }
+.plant-scientific-name { color: var(--plant-muted); display: block; font-size: .82rem; overflow-wrap: anywhere; }
+.plant-note { border-top: 1px solid var(--plant-line); color: #65746b; font-size: .84rem; line-height: 1.9; margin: 1rem 0 0; min-height: 4.1rem; overflow-wrap: anywhere; padding-top: .8rem; white-space: pre-line; }
+.plant-note-empty { color: #9aa69e; }
+.plant-card-footer { border-top: 1px solid var(--plant-line); display: flex; justify-content: flex-start; margin-top: auto; padding-top: .85rem; }
+.plant-card-link { align-items: center; color: var(--plant-green); display: inline-flex; font-size: .82rem; font-weight: 700; gap: .45rem; text-decoration: none; }
+.plant-card-link:hover { color: var(--plant-green-dark); }
+.plant-empty-state { align-items: center; background: #fff; border: 1px dashed #dbe6dd; border-radius: 1.1rem; display: flex; flex-direction: column; margin-top: 1rem; padding: clamp(2rem, 6vw, 4rem) 1rem; }
+.plant-empty-state .plant-leaf-mark { margin-bottom: 1rem; }
+.plant-empty-state h2 { color: var(--plant-ink); font-size: 1.12rem; font-weight: 750; }
+.plant-empty-state p { color: var(--plant-muted); font-size: .86rem; margin-bottom: 1.1rem; }
+.plant-dialog { background: #fff; border: 0; border-radius: 1.1rem; box-shadow: 0 24px 80px rgb(23 43 31 / 20%); color: var(--plant-ink); max-height: min(90dvh, 760px); max-width: min(560px, calc(100vw - 2rem)); overflow: auto; padding: 0; width: 100%; }
+.plant-dialog::backdrop { background: rgb(24 39 30 / 38%); backdrop-filter: blur(3px); }
+.plant-dialog-header { align-items: center; border-bottom: 1px solid var(--plant-line); display: flex; justify-content: space-between; padding: 1.15rem 1.35rem; }
+.plant-dialog-title { color: var(--plant-ink); font-size: 1.12rem; font-weight: 750; margin: 0; }
+.plant-dialog-body { padding: 1.25rem 1.35rem; }
+.plant-dialog-footer { border-top: 1px solid var(--plant-line); display: flex; flex-wrap: wrap; gap: .55rem; justify-content: flex-start; padding: 1rem 1.35rem 1.2rem; }
+.plant-dialog .form-label { color: #4b5d52; font-size: .83rem; font-weight: 650; margin-bottom: .45rem; }
+.plant-dialog .form-control { background: #fcfdfc; border: 1px solid #dfe7e0; border-radius: .72rem; color: var(--plant-ink); min-height: 2.8rem; padding: .65rem .8rem; }
+.plant-dialog textarea.form-control { line-height: 1.8; min-height: auto; }
+.plant-dialog .form-control:focus { background: #fff; border-color: #8db79a; box-shadow: 0 0 0 .2rem rgb(91 151 111 / 12%); }
+.plant-dialog .plant-ltr-input { direction: ltr; text-align: left; }
+.plant-optional { color: #9aa69e; font-size: .72rem; font-weight: 400; }
+.plant-dialog .alert { border-radius: .75rem; font-size: .84rem; }
+.plant-back-link { align-items: center; color: var(--plant-green); display: inline-flex; font-size: .84rem; gap: .45rem; text-decoration: none; }
+.plant-back-link:hover { color: var(--plant-green-dark); }
+.plant-summary-card { align-items: flex-start; background: #fff; border: 1px solid var(--plant-line); border-radius: 1.1rem; display: flex; gap: 1rem; overflow-wrap: anywhere; padding: clamp(1.15rem, 3vw, 1.6rem); }
+.plant-summary-icon { align-items: center; background: var(--plant-green-soft); border-radius: 1rem; color: var(--plant-green); display: flex; flex: 0 0 auto; height: 3.4rem; justify-content: center; width: 3.4rem; }
+.plant-summary-icon svg { height: 1.9rem; width: 1.9rem; }
+.plant-summary-content { min-width: 0; }
+.plant-summary-content h1 { color: var(--plant-ink); font-size: clamp(1.3rem, 3vw, 1.7rem); font-weight: 750; margin: 0 0 .25rem; }
+.plant-summary-scientific { color: var(--plant-muted); font-size: .88rem; font-style: italic; }
+.plant-summary-description { color: #65746b; font-size: .86rem; line-height: 1.9; margin: .75rem 0 0; white-space: pre-line; }
+.plant-observations-card { background: #fff; border: 1px solid var(--plant-line); border-radius: 1.1rem; overflow: hidden; }
+.plant-observations-header { align-items: center; border-bottom: 1px solid var(--plant-line); display: flex; gap: 1rem; justify-content: space-between; padding: 1.15rem 1.3rem; }
+.plant-observations-header h2 { color: var(--plant-ink); font-size: 1.05rem; font-weight: 750; margin: 0 0 .25rem; }
+.plant-observations-header p { color: var(--plant-muted); font-size: .8rem; margin: 0; }
+.plant-observations-body { padding: 1.2rem 1.3rem; }
+.plant-observation-state { color: var(--plant-muted); font-size: .84rem; }
+.observation-history { max-height: min(58vh, 34rem); overflow-y: auto; overscroll-behavior-y: contain; padding-inline-end: .15rem; }
+.plant-observation-list { display: grid; gap: .75rem; }
+.plant-observation-list > li { background: #fafcfb; border: 1px solid #edf1ed; border-radius: .85rem; padding: .95rem 1rem; overflow-wrap: anywhere; }
+.plant-observation-list > li time,
+.plant-observation-list > li .text-body-secondary { color: #8a968e; font-size: .75rem; }
+.plant-observation-list > li p { color: #52645a; font-size: .86rem; line-height: 1.9; margin: .45rem 0 0; white-space: pre-line; }
+@media (max-width: 575.98px) {
+    .plant-page-header { align-items: stretch !important; }
+    .plant-page-header > .btn { align-self: flex-start; }
+    .plant-observations-header { align-items: flex-start; flex-direction: column; }
+    .plant-observations-header > .btn { width: 100%; }
+    .plant-summary-card { gap: .8rem; }
+    .plant-summary-icon { height: 2.8rem; width: 2.8rem; }
+    .plant-dialog-footer .btn { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .plant-collection *, .plant-collection *::before, .plant-collection *::after,
+    .observation-page *, .observation-page *::before, .observation-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}

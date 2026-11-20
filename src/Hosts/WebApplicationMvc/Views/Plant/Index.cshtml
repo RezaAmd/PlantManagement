@@ -2,48 +2,70 @@
 @{
     ViewData["Title"] = "گیاهان من";
 }
-<section class="plant-collection my-4" aria-labelledby="plants-heading">
-    <header class="collection-header d-flex flex-wrap align-items-center justify-content-between gap-3">
+
+<section class="plant-collection container-fluid my-3 my-lg-4" aria-labelledby="plants-heading">
+    <header class="plant-page-header d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
         <div>
-            <p class="collection-label">دفتر گیاهان</p>
-            <h1 id="plants-heading">گیاهان من</h1>
-            <p class="mb-0">نام‌ها و یادداشت‌های گیاهان خود را اینجا نگه دارید.</p>
+            <p class="plant-eyebrow mb-1">دفتر گیاهان</p>
+            <h1 id="plants-heading" class="plant-page-title mb-1">گیاهان من</h1>
+            <p class="plant-page-subtitle mb-0">نام‌ها و یادداشت‌های گیاهان خود را اینجا نگه دارید.</p>
         </div>
-        @if (Model.Count > 0)
-        {
-            <button class="btn-solid theme-success" type="button" data-bs-toggle="dialog" data-bs-target="#addPlantDialog">افزودن گیاه</button>
-        }
+        <button class="btn plant-btn-primary" type="button"
+                data-bs-toggle="dialog" data-bs-target="#addPlantDialog">
+            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>
+            افزودن گیاه
+        </button>
     </header>
+
     @if (Model.Count == 0)
     {
-        <div class="empty-collection text-center">
-            <span class="leaf-mark"><partial name="_LeafMark" /></span>
+        <div class="plant-empty-state text-center">
+            <span class="plant-leaf-mark" aria-hidden="true"><partial name="_LeafMark" /></span>
             <h2>هنوز گیاهی ثبت نکرده‌اید</h2>
             <p>برای شروع، نام و نام علمی اولین گیاه خود را وارد کنید.</p>
-            <button class="btn-solid theme-success" type="button" data-bs-toggle="dialog" data-bs-target="#addPlantDialog">افزودن اولین گیاه</button>
+            <button class="btn plant-btn-primary" type="button"
+                    data-bs-toggle="dialog" data-bs-target="#addPlantDialog">
+                <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>
+                افزودن اولین گیاه
+            </button>
         </div>
     }
     else
     {
-        <h2 class="collection-subtitle">مجموعه من</h2>
-        <ul class="row g-3 list-unstyled" role="list">
+        <div class="plant-collection-heading d-flex align-items-center justify-content-between gap-2 mb-3">
+            <h2 class="plant-section-title mb-0">مجموعه من</h2>
+            <span class="plant-count">@Model.Count گیاه</span>
+        </div>
+
+        <ul class="row g-3 g-lg-4 list-unstyled mb-0" role="list">
             @foreach (var plant in Model)
             {
                 <li class="col-12 col-md-6 col-xl-4">
-                    <article class="plant-card card h-100">
-                        <div class="card-body">
+                    <article class="plant-card h-100">
+                        <div class="plant-card-body">
                             <div class="d-flex align-items-center gap-3">
-                                <span class="leaf-mark"><partial name="_LeafMark" /></span>
+                                <span class="plant-leaf-mark" aria-hidden="true"><partial name="_LeafMark" /></span>
                                 <div class="plant-identity">
                                     <h3 dir="auto">@plant.Name</h3>
-                                    <bdi class="scientific-name" dir="ltr">@plant.ScientificName</bdi>
+                                    <bdi class="plant-scientific-name" dir="ltr">@plant.ScientificName</bdi>
                                 </div>
                             </div>
+
                             @if (!string.IsNullOrWhiteSpace(plant.Description))
                             {
                                 <p class="plant-note" dir="auto">@plant.Description</p>
                             }
-                            <a class="btn-outline theme-success mt-3" asp-action="Observations" asp-route-id="@plant.Id">مشاهده‌ها</a>
+                            else
+                            {
+                                <p class="plant-note plant-note-empty">هنوز توضیحی برای این گیاه ثبت نشده است.</p>
+                            }
+
+                            <div class="plant-card-footer">
+                                <a class="plant-card-link" asp-action="Observations" asp-route-id="@plant.Id">
+                                    مشاهده تاریخچه
+                                    <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                                </a>
+                            </div>
                         </div>
                     </article>
                 </li>
@@ -51,8 +73,32 @@
         </ul>
     }
 </section>
+
 <partial name="_AddPlantDialog" />
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/plant-pages.css" asp-append-version="true" />
+}
 
 @section Scripts {
     <script src="~/js/add-plant.js" asp-append-version="true"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const dialog = document.getElementById('addPlantDialog');
+            if (!dialog) return;
+
+            document.querySelectorAll('[data-bs-toggle="dialog"][data-bs-target="#addPlantDialog"]')
+                .forEach(trigger => trigger.addEventListener('click', () => {
+                    if (!dialog.open) dialog.showModal();
+                }));
+
+            dialog.querySelectorAll('[data-bs-dismiss="dialog"]').forEach(button => {
+                button.addEventListener('click', () => dialog.close());
+            });
+
+            dialog.addEventListener('click', event => {
+                if (event.target === dialog) dialog.close();
+            });
+        });
+    </script>
 }
