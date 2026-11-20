@@ -1,8 +1,8 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>@ViewData["Title"] - مدیریت گیاهان</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" />
@@ -11,44 +11,40 @@
     <link rel="stylesheet" href="~/WebApplicationMvc.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">WebApplicationMvc</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Plant" asp-action="Index">Plants</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Propagation" asp-action="Index">Propagation</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
+    <div class="container pt-3">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - WebApplicationMvc - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
+    @{
+        var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+        var action = ViewContext.RouteData.Values["action"]?.ToString();
+        var destinations = new[]
+        {
+            (Controller: "Home", Url: "~/", Label: "خانه", Icon: "M3 10.5 12 3l9 7.5M5 9v12h5v-7h4v7h5V9"),
+            (Controller: "Plant", Url: "~/Plant/Index", Label: "گیاهان", Icon: "M4 21 15 10M6 17C2 7 12 5 21 3c0 10-4 18-15 14Z"),
+            (Controller: "Propagation", Url: "~/Propagation/Index", Label: "تکثیر", Icon: "M12 21v-7M12 14C5 14 3 10 3 6c6 0 9 3 9 8Zm0-3c0-6 3-9 9-9 0 6-3 9-9 9Z")
+        };
+    }
+    <nav class="bottom-nav nav nav-pills fixed-bottom mx-auto p-1 bg-white rounded-4 border shadow" aria-label="ناوبری اصلی">
+        @foreach (var item in destinations)
+        {
+            var active = string.Equals(controller, item.Controller, StringComparison.OrdinalIgnoreCase);
+            <a href="@Url.Content(item.Url)" class="nav-link d-flex flex-column align-items-center gap-1 @(active ? "active" : null)"
+               aria-current="@(active ? (action == "Index" ? "page" : "location") : null)">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="@item.Icon" />
+                </svg>
+                @item.Label
+            </a>
+        }
+    </nav>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script type="module" src="/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
+

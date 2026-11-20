@@ -1,48 +1,28 @@
-﻿/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-for details on configuring this project to bundle and minify static web assets. */
-
-a.navbar-brand {
-  white-space: normal;
-  text-align: center;
-  word-break: break-all;
+.bottom-nav {
+    width: min(26rem, calc(100% - 2rem));
+    bottom: calc(.75rem + env(safe-area-inset-bottom, 0px));
+    border-radius: 1.2rem;
 }
 
-a {
-  color: #0077cc;
+.bottom-nav .nav-link {
+    flex: 1 1 0;
+    color: #47584d;
+    border-radius: .95rem;
+    font-size: .875rem;
+    font-weight: 500;
 }
 
-.btn-primary {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+.bottom-nav .nav-link:hover {
+    background-color: #f1f6f2;
 }
 
-.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+.bottom-nav .nav-link.active {
+    color: #145434;
+    background-color: #dff3e6;
+    font-weight: 700;
 }
 
-.border-top {
-  border-top: 1px solid #e5e5e5;
-}
-.border-bottom {
-  border-bottom: 1px solid #e5e5e5;
-}
-
-.box-shadow {
-  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
-}
-
-button.accept-policy {
-  font-size: 1rem;
-  line-height: inherit;
-}
-
-.footer {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  white-space: nowrap;
-  line-height: 60px;
+.bottom-nav .nav-link:focus-visible {
+    outline: 2px solid #145434;
+    outline-offset: -2px;
 }
