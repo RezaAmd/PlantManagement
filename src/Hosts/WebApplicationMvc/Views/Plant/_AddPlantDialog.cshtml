@@ -4,7 +4,7 @@
             <p class="plant-eyebrow mb-1">دفتر گیاهان</p>
             <h2 class="plant-dialog-title" id="add-plant-heading">گیاه جدید</h2>
         </div>
-        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="بستن"></button>
+        <button type="button" class="btn-close" data-close-add-plant aria-label="بستن"></button>
     </div>
 
     <form id="addPlantForm" asp-controller="Plant" asp-action="Add" method="post">
@@ -34,7 +34,7 @@
         </div>
 
         <div class="plant-dialog-footer">
-            <button type="button" class="btn plant-btn-light" data-bs-dismiss="dialog">انصراف</button>
+            <button type="button" class="btn plant-btn-light" data-close-add-plant>انصراف</button>
             <button type="submit" class="btn plant-btn-primary" id="addPlantSubmit">
                 <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>
                 افزودن گیاه

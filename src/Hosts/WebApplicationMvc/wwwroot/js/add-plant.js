@@ -12,6 +12,14 @@
     const list = document.getElementById("plantList");
     const status = document.getElementById("plantListStatus");
 
+    dialog.closest(".plant-collection").addEventListener("click", event => {
+        if (event.target.closest("[data-open-add-plant]") && !dialog.open) dialog.showModal();
+    });
+
+    dialog.addEventListener("click", event => {
+        if (event.target === dialog || event.target.closest("[data-close-add-plant]")) dialog.close();
+    });
+
     function showMessage(text, isSuccess) {
         message.textContent = text;
         message.classList.remove("d-none", "theme-success", "theme-danger");

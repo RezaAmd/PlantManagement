@@ -45,6 +45,7 @@
 .plant-empty-state h2 { color: var(--plant-ink); font-size: 1.12rem; font-weight: 750; }
 .plant-empty-state p { color: var(--plant-muted); font-size: .86rem; margin-bottom: 1.1rem; }
 .plant-dialog { background: #fff; border: 0; border-radius: 1.1rem; box-shadow: 0 24px 80px rgb(23 43 31 / 20%); color: var(--plant-ink); max-height: min(90dvh, 760px); max-width: min(560px, calc(100vw - 2rem)); overflow: auto; padding: 0; width: 100%; }
+:root:has(#addPlantDialog:modal) { overflow: hidden; }
 .plant-dialog::backdrop { background: rgb(24 39 30 / 38%); backdrop-filter: blur(3px); }
 .plant-dialog-header { align-items: center; border-bottom: 1px solid var(--plant-line); display: flex; justify-content: space-between; padding: 1.15rem 1.35rem; }
 .plant-dialog-title { color: var(--plant-ink); font-size: 1.12rem; font-weight: 750; margin: 0; }
