@@ -9,7 +9,8 @@
     }
 
     const submitLabel = submitButton.textContent;
-    let hasAdded = false;
+    const list = document.getElementById("plantList");
+    const status = document.getElementById("plantListStatus");
 
     function showMessage(text, isSuccess) {
         message.textContent = text;
@@ -52,9 +53,17 @@
             const messages = payload?.messages ?? [];
 
             if (isSuccess) {
-                showMessage("گیاه با موفقیت اضافه شد.", true);
                 form.reset();
-                hasAdded = true;
+                dialog.close();
+                try {
+                    const refreshed = await fetch(window.location.href, { cache: "no-store" });
+                    if (!refreshed.ok) throw new Error();
+                    const page = new DOMParser().parseFromString(await refreshed.text(), "text/html");
+                    list.replaceChildren(...page.getElementById("plantList").children);
+                    status.textContent = "گیاه با موفقیت اضافه شد.";
+                } catch {
+                    status.textContent = "گیاه ثبت شد، اما فهرست به‌روز نشد. صفحه را تازه‌سازی کنید.";
+                }
                 return;
             }
 
@@ -66,14 +75,5 @@
         }
     });
 
-    dialog.addEventListener("show.bs.dialog", hideMessage);
-
-    dialog.addEventListener("hidden.bs.dialog", () => {
-        if (!hasAdded) {
-            return;
-        }
-
-        hasAdded = false;
-        window.location.reload();
-    });
+    dialog.addEventListener("close", hideMessage);
 })();
