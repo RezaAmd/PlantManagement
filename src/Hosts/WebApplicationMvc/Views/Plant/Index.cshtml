@@ -84,23 +84,4 @@
 
 @section Scripts {
     <script src="~/js/add-plant.js" asp-append-version="true"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const dialog = document.getElementById('addPlantDialog');
-            if (!dialog) return;
-
-            document.querySelectorAll('[data-bs-toggle="dialog"][data-bs-target="#addPlantDialog"]')
-                .forEach(trigger => trigger.addEventListener('click', () => {
-                    if (!dialog.open) dialog.showModal();
-                }));
-
-            dialog.querySelectorAll('[data-bs-dismiss="dialog"]').forEach(button => {
-                button.addEventListener('click', () => dialog.close());
-            });
-
-            dialog.addEventListener('click', event => {
-                if (event.target === dialog) dialog.close();
-            });
-        });
-    </script>
 }
