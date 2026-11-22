@@ -29,6 +29,9 @@
     <Project Path="src/Modules/Facility/Facility.Domain/Facility.Domain.csproj" Id="660a0452-c3c6-4d76-b459-2d39d4979fb8" />
   </Folder>
   <Folder Name="/src/Modules/Inventory/" />
+  <Folder Name="/src/Modules/Media/">
+    <Project Path="src/Modules/Media/Media.Domain/Media.Domain.csproj" Id="5f30daf4-9fed-40fa-9421-8e1b6d3f8fbd" />
+  </Folder>
   <Folder Name="/src/Modules/Metadata/">
     <Project Path="src/Modules/Metadata/Metadata.Domain/Metadata.Domain.csproj" Id="6329b6f4-6f83-460b-80ec-29ae1f1b858a" />
   </Folder>
