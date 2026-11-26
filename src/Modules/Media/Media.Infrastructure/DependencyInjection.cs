@@ -1,6 +1,5 @@
 ﻿using Media.Application;
 using Media.Application.Abstractions;
-using Media.Application.MediaAssets.Commands;
 using Media.Infrastructure.Persistence;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -25,8 +24,16 @@ public static class DependencyInjection
 
         services.AddScoped<IMediaDbContext, MediaDbContext>();
 
-        services.AddCustomMediator(typeof(AddMediaAssetCommand).Assembly);
+        services.AddSingleton(MediaSettings.From(configuration.GetSection("Media")));
+        services.AddScoped<IMediaStorageService, LocalMediaStorage>();
+        services.AddCustomMediator(typeof(IMediaDbContext).Assembly);
 
         return services;
+    }
+
+    public static async Task MigrateMediaDatabaseAsync(this IServiceProvider services, CancellationToken cancellationToken = default)
+    {
+        await using var scope = services.CreateAsyncScope();
+        await scope.ServiceProvider.GetRequiredService<MediaDbContext>().Database.MigrateAsync(cancellationToken);
     }
 }

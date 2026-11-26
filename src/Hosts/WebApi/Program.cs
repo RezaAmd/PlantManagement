@@ -1,10 +1,12 @@
 using Microsoft.OpenApi;
 using Plant.Infrastructure;
+using Media.Infrastructure;
 using Production.Infrastructure;
 using SharedKernel.Infrastructure;
 using WebApi.Endpoints;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddMediaModule(builder.Configuration);
 
 // Add services to the container.
 //builder.Services
@@ -47,6 +49,7 @@ app.MapPlantsEndpoint();
 app.MapPropagationBatchEndpoints();
 
 await app.Services.MigratePlantDatabaseAsync();
+await app.Services.MigrateMediaDatabaseAsync();
 await app.Services.MigratePropagationDatabaseAsync();
 
 await app.RunAsync();
