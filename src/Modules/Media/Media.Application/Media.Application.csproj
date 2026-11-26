@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\SharedKernel.Application\SharedKernel.Application.csproj" />
+    <ProjectReference Include="..\Media.Contract\Media.Contract.csproj" />
+    <ProjectReference Include="..\Media.Domain\Media.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

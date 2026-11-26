@@ -1,5 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Plant.Application.Abstractions;
+﻿using Plant.Application.Abstractions;
 using Plant.Domain;
 using SharedKernel.Infrastructure.Persistences;
 

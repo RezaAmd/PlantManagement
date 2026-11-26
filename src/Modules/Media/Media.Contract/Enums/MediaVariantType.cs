@@ -1,4 +1,4 @@
-﻿namespace Media.Domain.Enums;
+﻿namespace Media.Contract.Enums;
 
 public enum MediaVariantType
 {

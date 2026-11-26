@@ -1,6 +1,4 @@
-﻿using Media.Domain.Enums;
-
-namespace Media.Domain.Entities;
+﻿namespace Media.Domain.Entities;
 
 public class MediaVariantEntity : BaseEntity
 {

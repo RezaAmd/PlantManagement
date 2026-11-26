@@ -1,7 +1,4 @@
-﻿using Media.Domain.Enums;
-using SharedKernel.Domain;
-
-namespace Media.Domain.Entities;
+﻿namespace Media.Domain.Entities;
 
 public class MediaAttachmentEntity : BaseEntity
 {
