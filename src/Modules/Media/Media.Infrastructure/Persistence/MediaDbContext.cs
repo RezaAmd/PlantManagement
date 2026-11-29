@@ -10,6 +10,7 @@ internal sealed class MediaDbContext(DbContextOptions<MediaDbContext> options)
     public DbSet<MediaAssetEntity> MediaAssets => Set<MediaAssetEntity>();
     public DbSet<MediaVariantEntity> MediaVariants => Set<MediaVariantEntity>();
     public DbSet<MediaAttachmentEntity> MediaAttachments => Set<MediaAttachmentEntity>();
+    public DbSet<MediaTemporaryUploadEntity> MediaTemporaryUploads => Set<MediaTemporaryUploadEntity>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

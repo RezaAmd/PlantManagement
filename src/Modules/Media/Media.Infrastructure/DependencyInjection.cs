@@ -25,6 +25,7 @@ public static class DependencyInjection
         services.AddScoped<IMediaDbContext, MediaDbContext>();
 
         services.AddSingleton(MediaSettings.From(configuration.GetSection("Media")));
+        services.AddSingleton<ITemporaryMediaPolicy, MediaTemporaryUploadPolicy>();
         services.AddScoped<IMediaStorageService, LocalMediaStorage>();
         services.AddCustomMediator(typeof(IMediaDbContext).Assembly);
 

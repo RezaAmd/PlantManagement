@@ -40,6 +40,7 @@ internal sealed class LocalMediaStorage(MediaSettings settings, IHostEnvironment
         (string category, string mime) = ext switch
         {
             ".jpg" or ".jpeg" => ("Image", "image/jpeg"), ".png" => ("Image", "image/png"),
+            ".webp" => ("Image", "image/webp"),
             ".wav" => ("Audio", "audio/wav"), ".mp4" => ("Video", "video/mp4"),
             ".pdf" => ("Document", "application/pdf"), _ => throw new ValidationException("Unsupported file type.")
         };
@@ -113,6 +114,7 @@ internal sealed class LocalMediaStorage(MediaSettings settings, IHostEnvironment
     {
         ".jpg" or ".jpeg" => bytes.StartsWith((ReadOnlySpan<byte>)[255, 216, 255]),
         ".png" => bytes.StartsWith((ReadOnlySpan<byte>)[137, 80, 78, 71, 13, 10, 26, 10]),
+        ".webp" => bytes.Length >= 12 && bytes.StartsWith("RIFF"u8) && bytes[8..].StartsWith("WEBP"u8),
         ".wav" => bytes.Length >= 16 && bytes.StartsWith("RIFF"u8) && bytes[8..].StartsWith("WAVE"u8),
         ".mp4" => bytes.Length >= 16 && bytes[4..].StartsWith("ftyp"u8) &&
             (bytes[8..].StartsWith("isom"u8) || bytes[8..].StartsWith("mp4"u8) || bytes[8..].StartsWith("iso2"u8)),

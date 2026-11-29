@@ -120,6 +120,29 @@ namespace Media.Infrastructure.Persistence.Migrations
                     b.ToTable("Attachments", "media");
                 });
 
+            modelBuilder.Entity("Media.Domain.Entities.MediaTemporaryUploadEntity", b =>
+                {
+                    b.Property<Guid>("MediaAssetId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<long>("CreatedAt")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("ExpiresAt")
+                        .HasColumnType("bigint");
+
+                    b.Property<Guid>("UploaderId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("MediaAssetId");
+
+                    b.HasIndex("ExpiresAt");
+
+                    b.HasIndex("UploaderId", "ExpiresAt");
+
+                    b.ToTable("TemporaryUploads", "media");
+                });
+
             modelBuilder.Entity("Media.Domain.Entities.MediaVariantEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -165,6 +188,15 @@ namespace Media.Infrastructure.Persistence.Migrations
                         .WithMany()
                         .HasForeignKey("MediaAssetId")
                         .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Media.Domain.Entities.MediaTemporaryUploadEntity", b =>
+                {
+                    b.HasOne("Media.Domain.Entities.MediaAssetEntity", null)
+                        .WithMany()
+                        .HasForeignKey("MediaAssetId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 

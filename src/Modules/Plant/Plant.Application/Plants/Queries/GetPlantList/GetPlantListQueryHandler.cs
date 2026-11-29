@@ -1,4 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Media.Contract;
+using Microsoft.Extensions.Logging;
 using Plant.Application.Abstractions;
 using Plant.Application.Plants.Mappers;
 using Plant.Contract.Plants.Models;
@@ -6,13 +8,47 @@ using Plant.Contract.Plants.Models;
 namespace Plant.Application.Plants.Queries.GetPlantList;
 
 internal sealed class GetPlantListQueryHandler(
-    IPlantDbContext plantDbContext
+    IPlantDbContext plantDbContext,
+    IMediaService mediaService,
+    ILogger<GetPlantListQueryHandler> logger
     ) : IRequestHandler<GetPlantListQuery, IEnumerable<PlantDto>>
 {
     public async Task<IEnumerable<PlantDto>> Handle(GetPlantListQuery request, CancellationToken cancellationToken)
     {
         var mapper = new PlantMapper();
-        return await plantDbContext.Plants.AsNoTracking()
-            .Select(x => mapper.ToDto(x)).ToListAsync();
+        var plants = await plantDbContext.Plants.AsNoTracking().ToListAsync(cancellationToken);
+        var dtos = plants.Select(mapper.ToDto).ToList();
+        if (dtos.Count == 0)
+            return dtos;
+
+        try
+        {
+            var ids = dtos.Select(plant => plant.Id).ToList();
+            var summaries = await mediaService.GetPrimaryMediaAsync("Plant", ids, cancellationToken);
+            var images = summaries
+                .Where(summary => summary.IsImage && summary.HasThumbnail)
+                .GroupBy(summary => summary.OwnerId)
+                .ToDictionary(group => group.Key, group => group.First());
+
+            foreach (var dto in dtos)
+            {
+                if (!images.TryGetValue(dto.Id, out var image))
+                    continue;
+
+                dto.Image = new PlantImageDto
+                {
+                    MediaAssetId = image.AssetId,
+                    ThumbnailUrl = $"/v1/plants/{dto.Id}/image",
+                    AltText = dto.Name
+                };
+            }
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            // A media outage must not hide the plant collection; cards fall back to a placeholder.
+            logger.LogWarning(exception, "Could not load primary media for the plant list.");
+        }
+
+        return dtos;
     }
 }

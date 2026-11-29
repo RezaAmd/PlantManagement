@@ -39,7 +39,7 @@ internal sealed class MediaHandlers(IMediaDbContext context, IMediaStorageServic
         if (!Enum.IsDefined(request.Role) || request.SortOrder < 0 || request.Caption?.Length > 500)
             throw new ValidationException("Invalid attachment role, order or caption.");
         return MediaAttachmentEntity.Create(assetId, request.Owner.OwnerType, request.Owner.OwnerId,
-            request.Role, request.SortOrder, caption: request.Caption);
+            request.Role, request.SortOrder, request.IsPrimary, request.Caption);
     }
 
     private static AttachmentDto Map(MediaAttachmentEntity row) => new(row.Id, row.MediaAssetId,
@@ -114,6 +114,9 @@ internal sealed class MediaHandlers(IMediaDbContext context, IMediaStorageServic
             throw new NotFoundRecordException("Media not found.");
         if (await Owned(command.Request.Owner).AnyAsync(item => item.MediaAssetId == command.AssetId && item.Role == row.Role, token))
             throw new ValidationException("Duplicate attachment.");
+        if (row.IsPrimary)
+            await Owned(command.Request.Owner).Where(item => item.IsPrimary)
+                .ExecuteUpdateAsync(update => update.SetProperty(item => item.IsPrimary, false), token);
         context.MediaAttachments.Add(row);
         await context.SaveChangeAsync(token);
         await transaction.CommitAsync(token);
