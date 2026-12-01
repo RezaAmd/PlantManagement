@@ -11,6 +11,6 @@ internal sealed class MediaTemporaryUploadConfiguration : IEntityTypeConfigurati
         builder.HasKey(item => item.MediaAssetId);
         builder.HasOne<MediaAssetEntity>().WithMany().HasForeignKey(item => item.MediaAssetId).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(item => item.ExpiresAt);
-        builder.HasIndex(item => new { item.UploaderId, item.ExpiresAt });
+        builder.HasIndex(item => new { item.MediaAssetId, item.ExpiresAt });
     }
 }

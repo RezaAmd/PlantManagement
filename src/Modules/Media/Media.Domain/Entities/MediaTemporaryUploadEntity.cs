@@ -7,18 +7,16 @@ namespace Media.Domain.Entities;
 public class MediaTemporaryUploadEntity
 {
     public Guid MediaAssetId { get; set; }
-    public Guid UploaderId { get; set; }
     public long ExpiresAt { get; set; }
     public long CreatedAt { get; set; }
 
     private MediaTemporaryUploadEntity() { }
 
-    public static MediaTemporaryUploadEntity Create(Guid mediaAssetId, Guid uploaderId, DateTimeOffset expiresAt)
+    public static MediaTemporaryUploadEntity Create(Guid mediaAssetId, DateTimeOffset expiresAt)
     {
         return new MediaTemporaryUploadEntity
         {
             MediaAssetId = mediaAssetId,
-            UploaderId = uploaderId,
             ExpiresAt = expiresAt.ToUnixTimeMilliseconds(),
             CreatedAt = DateTimeOffset.UtcNow.ToUnixTimeSeconds()
         };

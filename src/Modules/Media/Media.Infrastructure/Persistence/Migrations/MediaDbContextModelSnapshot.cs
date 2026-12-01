@@ -131,14 +131,11 @@ namespace Media.Infrastructure.Persistence.Migrations
                     b.Property<long>("ExpiresAt")
                         .HasColumnType("bigint");
 
-                    b.Property<Guid>("UploaderId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.HasKey("MediaAssetId");
 
                     b.HasIndex("ExpiresAt");
 
-                    b.HasIndex("UploaderId", "ExpiresAt");
+                    b.HasIndex("MediaAssetId", "ExpiresAt");
 
                     b.ToTable("TemporaryUploads", "media");
                 });

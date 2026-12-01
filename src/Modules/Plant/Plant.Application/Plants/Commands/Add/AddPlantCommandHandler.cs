@@ -20,14 +20,9 @@ internal sealed class AddPlantCommandHandler(
             throw new ValidationException("نام گیاه و نام علمی الزامی است و نباید بیش از ۲۰۰ نویسه باشد.");
 
         var mediaAssetId = request.MediaAssetId;
-        Guid? uploaderId = null;
         if (mediaAssetId is Guid candidateAssetId)
         {
-            if (request.UploaderId is not Guid uploader || uploader == Guid.Empty)
-                throw new ValidationException("نشست بارگذاری تصویر معتبر نیست.");
-            uploaderId = uploader;
-
-            var temporary = await mediaService.GetTemporaryMediaAsync(candidateAssetId, uploader, cancellationToken);
+            var temporary = await mediaService.GetTemporaryMediaAsync(candidateAssetId, cancellationToken);
             if (!temporary.ContentType.StartsWith("image/", StringComparison.OrdinalIgnoreCase)
                 || !temporary.Variants.Any(variant => variant.Type == MediaVariantType.Thumbnail))
                 throw new ValidationException("فایل انتخاب‌شده تصویر معتبر با نسخه بندانگشتی نیست.");
@@ -48,11 +43,10 @@ internal sealed class AddPlantCommandHandler(
             if (!saveResult.IsSuccess)
                 throw new InvalidOperationException("ذخیره گیاه انجام نشد.");
 
-            if (mediaAssetId is Guid assetId && uploaderId is Guid uploader)
+            if (mediaAssetId is Guid assetId)
             {
                 attachment = await mediaService.FinalizeTemporaryMediaAsync(
                     assetId,
-                    uploader,
                     new AttachmentRequest(
                         new MediaOwner("Plant", plant.Id),
                         MediaAttachmentRole.Primary,

@@ -26,12 +26,6 @@ internal sealed class TemporaryMediaHandlers(
             throw new ValidationException("Invalid media owner type.");
     }
 
-    private static void ValidateUploader(Guid uploaderId)
-    {
-        if (uploaderId == Guid.Empty)
-            throw new ValidationException("An upload session is required.");
-    }
-
     private static MediaAttachmentEntity CreateAttachment(Guid assetId, AttachmentRequest request)
     {
         if (request is null || request.Owner is null || request.Owner.OwnerId == Guid.Empty
@@ -44,7 +38,7 @@ internal sealed class TemporaryMediaHandlers(
             request.Role, request.SortOrder, request.IsPrimary, request.Caption);
     }
 
-    private static AttachmentDto Map(MediaAttachmentEntity row) => new(row.Id, row.MediaAssetId,
+    private static AttachmentDto Map(MediaAttachmentEntity row) => new(row.Id,
         new(row.OwnerType, row.OwnerId), row.Role, row.Caption, row.SortOrder, row.IsPrimary);
 
     private static TemporaryMediaDto Map(MediaAssetEntity asset, MediaTemporaryUploadEntity temporary,
@@ -61,15 +55,12 @@ internal sealed class TemporaryMediaHandlers(
         ?? throw new NotFoundRecordException("Media not found.");
 
     private async Task<(MediaAssetEntity Asset, MediaTemporaryUploadEntity Temporary)> GetOwnedTemporary(
-        Guid assetId, Guid uploaderId, CancellationToken token)
+        Guid assetId, CancellationToken token)
     {
-        ValidateUploader(uploaderId);
         var asset = await GetReadyAsset(assetId, token);
         var temporary = await context.MediaTemporaryUploads.AsNoTracking()
             .SingleOrDefaultAsync(item => item.MediaAssetId == assetId, token)
             ?? throw new NotFoundRecordException("Temporary media not found.");
-        if (temporary.UploaderId != uploaderId)
-            throw new UnauthorizedAccessException("The temporary media belongs to another upload session.");
         if (temporary.ExpiresAt <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())
             throw new ValidationException("The temporary media has expired.");
         return (asset, temporary);
@@ -78,7 +69,6 @@ internal sealed class TemporaryMediaHandlers(
     public async Task<TemporaryMediaDto> Handle(UploadTemporaryMediaCommand command, CancellationToken token)
     {
         var request = command.Request;
-        ValidateUploader(request.UploaderId);
         if (request.Content?.CanRead != true)
             throw new ValidationException("Invalid upload stream.");
         var lifetime = request.Lifetime ?? policy.Lifetime;
@@ -89,7 +79,7 @@ internal sealed class TemporaryMediaHandlers(
             new UploadMediaRequest(request.Content, request.FileName, request.ContentType), token);
         var asset = stored.Asset;
         asset.Status = MediaStatus.Ready;
-        var temporary = MediaTemporaryUploadEntity.Create(asset.Id, request.UploaderId, DateTimeOffset.UtcNow.Add(lifetime));
+        var temporary = MediaTemporaryUploadEntity.Create(asset.Id, DateTimeOffset.UtcNow.Add(lifetime));
         context.MediaAssets.Add(asset);
         context.MediaVariants.AddRange(stored.Variants);
         context.MediaTemporaryUploads.Add(temporary);
@@ -113,7 +103,7 @@ internal sealed class TemporaryMediaHandlers(
 
     public async Task<TemporaryMediaDto> Handle(GetTemporaryMediaQuery query, CancellationToken token)
     {
-        var (asset, temporary) = await GetOwnedTemporary(query.AssetId, query.UploaderId, token);
+        var (asset, temporary) = await GetOwnedTemporary(query.AssetId, token);
         var variants = await context.MediaVariants.AsNoTracking()
             .Where(item => item.MediaAssetId == asset.Id).ToListAsync(token);
         return Map(asset, temporary, variants);
@@ -121,13 +111,10 @@ internal sealed class TemporaryMediaHandlers(
 
     public async Task<bool> Handle(DeleteTemporaryMediaCommand command, CancellationToken token)
     {
-        ValidateUploader(command.UploaderId);
         await using var transaction = await context.Database.BeginTransactionAsync(IsolationLevel.Serializable, token);
         var temporary = await context.MediaTemporaryUploads
             .SingleOrDefaultAsync(item => item.MediaAssetId == command.AssetId, token)
             ?? throw new NotFoundRecordException("Temporary media not found.");
-        if (temporary.UploaderId != command.UploaderId)
-            throw new UnauthorizedAccessException("The temporary media belongs to another upload session.");
         if (await context.MediaAttachments.AnyAsync(item => item.MediaAssetId == command.AssetId, token))
             throw new ValidationException("Attached media cannot be deleted as a temporary upload.");
 
@@ -152,7 +139,6 @@ internal sealed class TemporaryMediaHandlers(
 
     public async Task<AttachmentDto> Handle(FinalizeTemporaryMediaCommand command, CancellationToken token)
     {
-        ValidateUploader(command.UploaderId);
         var row = CreateAttachment(command.AssetId, command.Request);
         await using var transaction = await context.Database.BeginTransactionAsync(IsolationLevel.Serializable, token);
         var asset = await context.MediaAssets.SingleOrDefaultAsync(item => item.Id == command.AssetId, token)
@@ -162,8 +148,6 @@ internal sealed class TemporaryMediaHandlers(
         var temporary = await context.MediaTemporaryUploads
             .SingleOrDefaultAsync(item => item.MediaAssetId == command.AssetId, token)
             ?? throw new ValidationException("The media is not a pending temporary upload.");
-        if (temporary.UploaderId != command.UploaderId)
-            throw new UnauthorizedAccessException("The temporary media belongs to another upload session.");
         if (temporary.ExpiresAt <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())
             throw new ValidationException("The temporary media has expired.");
         if (!asset.MimeType.StartsWith("image/", StringComparison.OrdinalIgnoreCase))

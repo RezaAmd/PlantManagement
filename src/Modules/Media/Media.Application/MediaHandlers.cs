@@ -42,7 +42,7 @@ internal sealed class MediaHandlers(IMediaDbContext context, IMediaStorageServic
             request.Role, request.SortOrder, request.IsPrimary, request.Caption);
     }
 
-    private static AttachmentDto Map(MediaAttachmentEntity row) => new(row.Id, row.MediaAssetId,
+    private static AttachmentDto Map(MediaAttachmentEntity row) => new(row.Id,
         new(row.OwnerType, row.OwnerId), row.Role, row.Caption, row.SortOrder, row.IsPrimary);
 
     private static MediaDto Map(MediaAssetEntity asset, IEnumerable<MediaVariantEntity> variants) =>

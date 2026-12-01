@@ -8,6 +8,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+	  <ProjectReference Include="..\..\Modules\Media\Media.Application\Media.Application.csproj" />
 	  <ProjectReference Include="..\..\Modules\Plant\Plant.Application\Plant.Application.csproj" />
 	  <ProjectReference Include="..\..\Modules\Plant\Plant.Infrastructure\Plant.Infrastructure.csproj" />
 	  <ProjectReference Include="..\..\Modules\Propagation\Propagation.Application\Propagation.Application.csproj" />
