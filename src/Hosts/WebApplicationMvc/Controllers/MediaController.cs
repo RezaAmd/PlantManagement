@@ -12,11 +12,11 @@ public class MediaController(
     {
         var uploadResult = await mediaService.UploadTemporaryMediaAsync(new UploadTemporaryMediaRequest(
             Content: file.OpenReadStream(),
-            FileName: Guid.NewGuid().ToString(),
+            FileName: file.FileName,
             ContentType: file.ContentType,
             Lifetime: TimeSpan.FromHours(5)),
             cancellationToken: cancellationToken);
 
-        return View(uploadResult);
+        return Ok(uploadResult);
     }
 }
