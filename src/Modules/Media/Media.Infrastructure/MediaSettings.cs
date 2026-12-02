@@ -5,7 +5,7 @@ namespace Media.Infrastructure;
 
 internal sealed class MediaSettings
 {
-    public string StorageRoot { get; set; } = "../PlantManagementMedia";
+    public string StorageRoot { get; set; } = "wwwroot/assets";
     public long MaxUploadBytes { get; set; } = 25 * 1024 * 1024;
     public int MaxImagePixels { get; set; } = 16_000_000;
     public int Quality { get; set; } = 82;
