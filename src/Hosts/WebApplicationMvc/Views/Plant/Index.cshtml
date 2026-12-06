@@ -1,4 +1,4 @@
-@model IReadOnlyList<Plant.Contract.Plants.Models.PlantDto>
+﻿@model IReadOnlyList<Plant.Contract.Plants.Models.PlantDto>
 @{
     ViewData["Title"] = "گیاهان من";
 }
@@ -45,7 +45,19 @@
                     <article class="plant-card h-100">
                         <div class="plant-card-body">
                             <div class="d-flex align-items-center gap-3">
-                                <span class="plant-leaf-mark" aria-hidden="true"><partial name="_LeafMark" /></span>
+                                <span class="plant-leaf-mark" aria-hidden="@(plant.Image is null ? "true" : null)">
+                                    @if (plant.Image is not null)
+                                    {
+                                        <img class="plant-thumb" loading="lazy" decoding="async" width="50" height="50"
+                                             src="@Url.Action("Thumbnail", "Media", new { id = plant.Image.MediaAssetId })"
+                                             alt="@(plant.Image.AltText ?? plant.Name)" data-plant-thumb />
+                                        <span class="plant-thumb-fallback d-none" aria-hidden="true"><partial name="_LeafMark" /></span>
+                                    }
+                                    else
+                                    {
+                                        <partial name="_LeafMark" />
+                                    }
+                                </span>
                                 <div class="plant-identity">
                                     <h3 dir="auto">@plant.Name</h3>
                                     <bdi class="plant-scientific-name" dir="ltr">@plant.ScientificName</bdi>
@@ -85,5 +97,6 @@
 
 @section Scripts {
     <script src="~/lib/cropperjs/cropper.min.js" asp-append-version="true"></script>
+    <script src="~/js/plant-thumbs.js" asp-append-version="true"></script>
     <script src="~/js/add-plant.js" asp-append-version="true"></script>
 }

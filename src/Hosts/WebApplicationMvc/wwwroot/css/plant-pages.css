@@ -101,3 +101,5 @@
 .plant-crop-dialog { max-width: min(480px, calc(100vw - 2rem)); }
 .plant-crop-stage { height: min(60dvh, 380px); width: 100%; }
 .plant-crop-stage img { display: block; max-width: 100%; }
+.plant-leaf-mark { overflow: hidden; }
+.plant-leaf-mark .plant-thumb { height: 100%; object-fit: cover; width: 100%; }
