@@ -95,3 +95,9 @@
         transition-duration: .01ms !important;
     }
 }
+
+.plant-image-upload { align-items: flex-start; display: flex; flex-direction: column; gap: .6rem; }
+.plant-image-preview { aspect-ratio: 1 / 1; border: 1px solid var(--plant-line); border-radius: .72rem; height: 8rem; object-fit: cover; width: 8rem; }
+.plant-crop-dialog { max-width: min(480px, calc(100vw - 2rem)); }
+.plant-crop-stage { height: min(60dvh, 380px); width: 100%; }
+.plant-crop-stage img { display: block; max-width: 100%; }

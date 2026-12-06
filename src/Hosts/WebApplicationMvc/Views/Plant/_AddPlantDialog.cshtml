@@ -30,6 +30,21 @@
                     <textarea class="form-control" rows="4" id="Description" name="Description"
                               maxlength="2000" placeholder="نکته‌ای درباره این گیاه بنویسید…"></textarea>
                 </div>
+                <div class="col-12">
+                    <label class="form-label" for="PlantImageInput">
+                        تصویر گیاه <span class="plant-optional">اختیاری</span>
+                    </label>
+                    <input type="hidden" id="MediaAssetId" name="MediaAssetId" />
+                    <input type="file" class="d-none" id="PlantImageInput" accept="image/*" />
+                    <div class="plant-image-upload">
+                        <img class="plant-image-preview d-none" id="plantImagePreview" alt="پیش‌نمایش تصویر گیاه" />
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="button" class="btn plant-btn-light" id="plantImageSelect">انتخاب تصویر</button>
+                            <button type="button" class="btn plant-btn-light d-none" id="plantImageRemove">حذف تصویر</button>
+                        </div>
+                        <span class="plant-optional d-none" id="plantImageStatus" role="status" aria-live="polite"></span>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -42,4 +57,14 @@
         </div>
         @Html.AntiForgeryToken()
     </form>
+
+    <dialog class="plant-dialog plant-crop-dialog" id="plantCropDialog" aria-label="برش تصویر">
+        <div class="plant-dialog-body">
+            <div class="plant-crop-stage"><img id="plantCropImage" alt="" /></div>
+        </div>
+        <div class="plant-dialog-footer">
+            <button type="button" class="btn plant-btn-primary" id="plantCropConfirm">تأیید</button>
+            <button type="button" class="btn plant-btn-light" id="plantCropCancel">انصراف</button>
+        </div>
+    </dialog>
 </dialog>

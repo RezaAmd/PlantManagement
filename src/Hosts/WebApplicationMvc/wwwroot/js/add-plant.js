@@ -32,12 +32,135 @@
     }
 
     function setBusy(isBusy) {
-        submitButton.disabled = isBusy;
+        submitButton.disabled = isBusy || isUploading;
         submitButton.textContent = isBusy ? "در حال ذخیره..." : submitLabel;
     }
 
+    const imageInput = document.getElementById("PlantImageInput");
+    const mediaAssetId = document.getElementById("MediaAssetId");
+    const preview = document.getElementById("plantImagePreview");
+    const selectButton = document.getElementById("plantImageSelect");
+    const removeButton = document.getElementById("plantImageRemove");
+    const imageStatus = document.getElementById("plantImageStatus");
+    const cropDialog = document.getElementById("plantCropDialog");
+    const cropImage = document.getElementById("plantCropImage");
+    const cropConfirm = document.getElementById("plantCropConfirm");
+    const cropCancel = document.getElementById("plantCropCancel");
+    const csrfToken = form.querySelector("input[name='__RequestVerificationToken']");
+    let isUploading = false;
+    let cropper = null;
+    let sourceUrl = null;
+    let sourceName = "plant.jpg";
+
+    function setImageStatus(text) {
+        imageStatus.textContent = text;
+        imageStatus.classList.toggle("d-none", !text);
+    }
+
+    function setUploading(value) {
+        isUploading = value;
+        submitButton.disabled = value;
+        selectButton.disabled = value;
+        removeButton.disabled = value;
+        if (value) setImageStatus("در حال بارگذاری تصویر...");
+    }
+
+    function clearImage() {
+        mediaAssetId.value = "";
+        if (preview.src.startsWith("blob:")) URL.revokeObjectURL(preview.src);
+        preview.removeAttribute("src");
+        preview.classList.add("d-none");
+        removeButton.classList.add("d-none");
+        selectButton.textContent = "انتخاب تصویر";
+        setImageStatus("");
+    }
+
+    function destroyCropper() {
+        cropper?.destroy();
+        cropper = null;
+        if (sourceUrl) URL.revokeObjectURL(sourceUrl);
+        sourceUrl = null;
+        imageInput.value = "";
+    }
+
+    selectButton.addEventListener("click", () => imageInput.click());
+    removeButton.addEventListener("click", clearImage);
+
+    imageInput.addEventListener("change", () => {
+        const file = imageInput.files[0];
+        if (!file) return;
+        if (!file.type.startsWith("image/")) {
+            setImageStatus("فایل انتخاب‌شده تصویر نیست.");
+            imageInput.value = "";
+            return;
+        }
+        sourceName = file.name;
+        sourceUrl = URL.createObjectURL(file);
+        cropImage.src = sourceUrl;
+        cropDialog.showModal();
+        cropper = new Cropper(cropImage, {
+            aspectRatio: 1,
+            viewMode: 1,
+            dragMode: "move",
+            autoCropArea: 1,
+            background: false,
+            zoomable: true,
+            cropBoxResizable: false,
+            cropBoxMovable: false,
+            toggleDragModeOnDblclick: false
+        });
+    });
+
+    cropCancel.addEventListener("click", () => cropDialog.close());
+    cropDialog.addEventListener("close", destroyCropper);
+
+    cropConfirm.addEventListener("click", () => {
+        if (!cropper) return;
+        const canvas = cropper.getCroppedCanvas({ width: 1024, height: 1024, maxWidth: 2048, maxHeight: 2048 });
+        const baseName = sourceName.replace(/\.[^.]+$/, "") || "plant";
+        cropDialog.close();
+        canvas.toBlob(blob => {
+            if (!blob) {
+                setImageStatus("برش تصویر انجام نشد.");
+                return;
+            }
+            uploadImage(new File([blob], `${baseName}.jpg`, { type: "image/jpeg" }));
+        }, "image/jpeg", 0.92);
+    });
+
+    async function uploadImage(file) {
+        setUploading(true);
+        try {
+            const body = new FormData();
+            body.append("file", file);
+            const response = await fetch("/Media/Temp", {
+                method: "POST",
+                body,
+                headers: { "X-Requested-With": "XMLHttpRequest", ...(csrfToken ? { RequestVerificationToken: csrfToken.value } : {}) }
+            });
+            const payload = await response.json().catch(() => null);
+            const id = payload?.id ?? payload?.Id;
+            if (!response.ok || !id) throw new Error();
+
+            if (preview.src.startsWith("blob:")) URL.revokeObjectURL(preview.src);
+            preview.src = URL.createObjectURL(file);
+            preview.classList.remove("d-none");
+            removeButton.classList.remove("d-none");
+            selectButton.textContent = "تغییر تصویر";
+            mediaAssetId.value = id;
+            setImageStatus("");
+        } catch {
+            setImageStatus("بارگذاری تصویر انجام نشد. دوباره تلاش کنید.");
+        } finally {
+            setUploading(false);
+        }
+    }
+
+    form.addEventListener("reset", clearImage);
+
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
+        if (isUploading) return;
 
         hideMessage();
         setBusy(true);
