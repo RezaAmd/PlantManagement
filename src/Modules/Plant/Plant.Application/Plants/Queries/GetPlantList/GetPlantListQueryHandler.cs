@@ -1,7 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Media.Contract;
+﻿using Media.Contract;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-using Plant.Application.Abstractions;
 using Plant.Application.Plants.Mappers;
 using Plant.Contract.Plants.Models;
 
@@ -15,9 +14,14 @@ internal sealed class GetPlantListQueryHandler(
 {
     public async Task<IEnumerable<PlantDto>> Handle(GetPlantListQuery request, CancellationToken cancellationToken)
     {
+        var plants = await plantDbContext.Plants.AsNoTracking()
+            .Where(x => x.DeletedAt == null)
+            .ToListAsync(cancellationToken);
+
         var mapper = new PlantMapper();
-        var plants = await plantDbContext.Plants.AsNoTracking().ToListAsync(cancellationToken);
+
         var dtos = plants.Select(mapper.ToDto).ToList();
+
         if (dtos.Count == 0)
             return dtos;
 

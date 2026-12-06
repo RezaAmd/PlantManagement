@@ -10,6 +10,7 @@ public class PlantEntity : BaseEntity
     public string? Description { get; set; }
     public long CreatedAt { get; init; }
     public long? UpdatedAt { get; set; }
+    public long? DeletedAt { get; private set; }
 
     public ICollection<PlantObservationEntity> Observations { get; set; } = [];
 
@@ -26,5 +27,10 @@ public class PlantEntity : BaseEntity
         var plant = new PlantEntity(name: name, scientificName: scientificName);
 
         return plant;
+    }
+
+    public void Delete()
+    {
+        DeletedAt = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
     }
 }

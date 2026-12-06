@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Plant.Application.Plants.Commands.Add;
 using Plant.Application.Plants.Commands.AddObservation;
+using Plant.Application.Plants.Commands.Delete;
 using Plant.Application.Plants.Queries.GetPlantList;
 using Plant.Application.Plants.Queries.GetPlantObservationList;
 using SharedKernel.Application.Mediator;
@@ -27,6 +28,17 @@ public class PlantController(IMediator mediator) : Controller
             result.IsSuccess,
             Messages = result.Messages ?? []
         });
+    }
+
+    [HttpDelete]
+    public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
+    {
+        var deleteResult = await mediator.Send(new DeletePlantCommand
+        {
+            Id = id
+        }, cancellationToken);
+
+        return Ok();
     }
 
     [HttpGet]
