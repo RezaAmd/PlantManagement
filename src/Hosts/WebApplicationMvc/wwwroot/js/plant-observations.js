@@ -335,7 +335,7 @@
 
             form.reset();
             if (dialog.open) {
-                dialog.querySelector("[data-bs-dismiss]").click();
+                dialog.close();
             }
             await loadObservations(true);
         } catch {
