@@ -49,7 +49,8 @@
             <div id="observationHistory" class="observation-history d-none"
                  tabindex="0" role="region" aria-labelledby="observations-heading">
                 <ol id="observationList" class="plant-observation-list list-unstyled mb-0"
-                    data-url="@Url.Action("ObservationList", new { id = Model.Id })"></ol>
+                    data-url="@Url.Action("ObservationList", new { id = Model.Id })"
+                    data-update-url="@Url.Action("UpdateObservation")"></ol>
             </div>
         </div>
     </section>
@@ -103,6 +104,58 @@
     </form>
 </dialog>
 
+<dialog class="plant-dialog" id="editObservationDialog" aria-labelledby="edit-observation-heading">
+    <div class="plant-dialog-header">
+        <div>
+            <p class="plant-eyebrow mb-1">دفتر گیاهان</p>
+            <h2 class="plant-dialog-title" id="edit-observation-heading">ویرایش مشاهده</h2>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="بستن"></button>
+    </div>
+
+    <form id="editObservationForm" method="post">
+        <div class="plant-dialog-body">
+            <p id="editObservationError" class="alert alert-danger d-none" role="alert"></p>
+            <p id="editObservationSuccess" class="alert alert-success d-none" role="status"></p>
+
+            <input type="hidden" name="Id" id="editObservationId" />
+            <input type="hidden" name="ObservedAt" id="editObservationObservedAt" />
+
+            <div class="mb-3">
+                <label class="form-label" for="editObservationNote">متن مشاهده</label>
+                <textarea class="form-control" name="Note" id="editObservationNote" rows="4"
+                          maxlength="1000" required placeholder="مثلاً امروز اولین برگ جدید را دیدم."></textarea>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-12 col-sm-6">
+                    <label class="form-label" for="editObservationValue">
+                        مقدار <span class="plant-optional">اختیاری</span>
+                    </label>
+                    <input class="form-control plant-ltr-input" name="Value" id="editObservationValue"
+                           type="number" step="0.0001" dir="ltr" placeholder="مثلاً 12.5" />
+                </div>
+                <div class="col-12 col-sm-6">
+                    <label class="form-label" for="editObservationUnit">
+                        واحد <span class="plant-optional">اختیاری</span>
+                    </label>
+                    <input class="form-control" name="Unit" id="editObservationUnit"
+                           maxlength="50" placeholder="مثلاً سانتی‌متر" />
+                </div>
+            </div>
+        </div>
+
+        <div class="plant-dialog-footer">
+            <button type="button" class="btn plant-btn-light" data-bs-dismiss="dialog">انصراف</button>
+            <button class="btn plant-btn-primary" type="submit" id="editObservationSubmit">
+                <i class="bi bi-check2 me-1" aria-hidden="true"></i>
+                ذخیره تغییرات
+            </button>
+        </div>
+        @Html.AntiForgeryToken()
+    </form>
+</dialog>
+
 @section Styles {
     <link rel="stylesheet" href="~/css/plant-pages.css" asp-append-version="true" />
 }
@@ -111,21 +164,21 @@
     <script src="~/js/plant-observations.js" asp-append-version="true"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const dialog = document.getElementById('addObservationDialog');
-            if (!dialog) return;
+            document.querySelectorAll('.plant-dialog').forEach(dialog => {
+                dialog.querySelectorAll('[data-bs-dismiss="dialog"]').forEach(button => {
+                    button.addEventListener('click', () => dialog.close());
+                });
+
+                dialog.addEventListener('click', event => {
+                    if (event.target === dialog) dialog.close();
+                });
+            });
 
             document.querySelectorAll('[data-bs-toggle="dialog"][data-bs-target="#addObservationDialog"]')
                 .forEach(trigger => trigger.addEventListener('click', () => {
-                    if (!dialog.open) dialog.showModal();
+                    const dialog = document.getElementById('addObservationDialog');
+                    if (dialog && !dialog.open) dialog.showModal();
                 }));
-
-            dialog.querySelectorAll('[data-bs-dismiss="dialog"]').forEach(button => {
-                button.addEventListener('click', () => dialog.close());
-            });
-
-            dialog.addEventListener('click', event => {
-                if (event.target === dialog) dialog.close();
-            });
         });
     </script>
 }

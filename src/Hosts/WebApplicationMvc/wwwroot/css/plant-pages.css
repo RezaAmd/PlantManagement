@@ -78,10 +78,54 @@
 .plant-observation-state { color: var(--plant-muted); font-size: .84rem; }
 .observation-history { max-height: min(58vh, 34rem); overflow-y: auto; overscroll-behavior-y: contain; padding-inline-end: .15rem; }
 .plant-observation-list { display: grid; gap: .75rem; }
-.plant-observation-list > li { background: #fafcfb; border: 1px solid #edf1ed; border-radius: .85rem; padding: .95rem 1rem; overflow-wrap: anywhere; }
+.plant-observation-list > li,
+.plant-observation-item { background: #fafcfb; border: 1px solid #edf1ed; border-radius: .85rem; padding: .95rem 1rem; overflow-wrap: anywhere; }
+.plant-observation-header { align-items: flex-start; display: flex; gap: .75rem; justify-content: space-between; }
+.plant-observation-header time { min-width: 0; }
+.plant-observation-menu { position: relative; }
+.plant-observation-menu-btn { align-items: center; display: inline-flex; flex: 0 0 auto; height: 2.15rem; justify-content: center; padding: 0; width: 2.15rem; }
+.plant-observation-menu-btn:hover,
+.plant-observation-menu-btn:focus { background: var(--plant-canvas); color: var(--plant-ink); }
+.plant-observation-menu-btn svg { display: block; height: 1.1rem; width: 1.1rem; }
+.plant-observation-menu-panel {
+    background: #fff;
+    border: 1px solid var(--plant-line);
+    border-radius: .75rem;
+    box-shadow: 0 10px 28px rgb(30 54 39 / 10%);
+    display: none;
+    list-style: none;
+    margin: 0;
+    min-width: 9.5rem;
+    padding: .35rem;
+    position: fixed;
+    z-index: 1080;
+}
+.plant-observation-menu.is-open .plant-observation-menu-panel { display: block; }
+.plant-observation-menu-panel .plant-observation-menu-item {
+    background: transparent;
+    border: 0;
+    border-radius: .5rem;
+    color: var(--plant-ink);
+    display: flex;
+    font-size: .82rem;
+    gap: .45rem;
+    padding: .55rem .7rem;
+    text-align: start;
+    width: 100%;
+}
+.plant-observation-menu-panel .plant-observation-menu-item:hover,
+.plant-observation-menu-panel .plant-observation-menu-item:focus {
+    background: var(--plant-canvas);
+}
+.plant-observation-menu-panel .plant-observation-menu-item:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+}
+.plant-observation-menu-panel .plant-observation-menu-item.is-danger { color: #b42318; }
 .plant-observation-list > li time,
 .plant-observation-list > li .text-body-secondary { color: #8a968e; font-size: .75rem; }
-.plant-observation-list > li p { color: #52645a; font-size: .86rem; line-height: 1.9; margin: .45rem 0 0; white-space: pre-line; }
+.plant-observation-list > li p,
+.plant-observation-note { color: #52645a; font-size: .86rem; line-height: 1.9; margin: .45rem 0 0; white-space: pre-line; }
 @media (max-width: 575.98px) {
     .plant-page-header { align-items: stretch !important; }
     .plant-page-header > .btn { align-self: flex-start; }
