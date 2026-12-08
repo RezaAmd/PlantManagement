@@ -62,7 +62,7 @@
             history.classList.toggle("d-none", observations.length === 0);
             history.scrollTop = history.scrollHeight;
             status.classList.toggle("d-none", observations.length > 0 && !saved);
-            status.textContent = saved ? "مشاهده ذخیره شد." : "هنوز مشاهده‌ای برای این گیاه ثبت نشده است.";
+            status.textContent = saved ? "مشاهده ذخیره شد." : "هنوز مشاهده‌ای ثبت نشده است.";
         } catch {
             if (version === loadVersion) {
                 status.textContent = saved
