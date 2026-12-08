@@ -1,10 +1,8 @@
-using Microsoft.AspNetCore.Mvc;
 using Plant.Application.Plants.Commands.Add;
 using Plant.Application.Plants.Commands.AddObservation;
 using Plant.Application.Plants.Commands.Delete;
 using Plant.Application.Plants.Queries.GetPlantList;
 using Plant.Application.Plants.Queries.GetPlantObservationList;
-using SharedKernel.Application.Mediator;
 
 namespace WebApplicationMvc.Controllers;
 

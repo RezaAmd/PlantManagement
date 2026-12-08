@@ -1,5 +1,3 @@
-using SharedKernel.Domain.Primitives;
-
 namespace Plant.Application.Plants.Commands.UpdateObservation;
 
 public sealed record UpdatePlantObservationCommand : IRequest<Result>

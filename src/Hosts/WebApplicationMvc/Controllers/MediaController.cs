@@ -1,7 +1,5 @@
 using Media.Contract;
 using Media.Contract.Enums;
-using Microsoft.AspNetCore.Mvc;
-using SharedKernel.Application.Exceptions;
 
 namespace WebApplicationMvc.Controllers;
 
