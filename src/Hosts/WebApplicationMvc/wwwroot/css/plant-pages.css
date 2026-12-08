@@ -30,6 +30,10 @@
 .plant-btn-primary:focus { background: var(--plant-green-dark); border-color: var(--plant-green-dark); color: #fff; }
 .plant-btn-light { background: #fff; border: 1px solid var(--plant-line); color: #58675e; }
 .plant-btn-light:hover { background: var(--plant-canvas); border-color: #d6e3d8; color: var(--plant-ink); }
+.plant-btn-danger { background: #b42318; border: 1px solid #b42318; color: #fff; }
+.plant-btn-danger:hover,
+.plant-btn-danger:focus { background: #912018; border-color: #912018; color: #fff; }
+.plant-btn-danger:disabled { opacity: .65; }
 .plant-leaf-mark { align-items: center; background: var(--plant-green-soft); border-radius: .9rem; color: var(--plant-green); display: inline-flex; flex: 0 0 auto; height: 3.15rem; justify-content: center; width: 3.15rem; }
 .plant-leaf-mark svg { height: 1.75rem; width: 1.75rem; }
 .plant-card { background: var(--plant-surface); border: 1px solid var(--plant-line); border-radius: 1.05rem; min-width: 0; overflow: hidden; transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }

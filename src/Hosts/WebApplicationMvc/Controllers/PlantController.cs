@@ -1,6 +1,7 @@
 using Plant.Application.Plants.Commands.Add;
 using Plant.Application.Plants.Commands.AddObservation;
 using Plant.Application.Plants.Commands.Delete;
+using Plant.Application.Plants.Commands.DeleteObservation;
 using Plant.Application.Plants.Commands.UpdateObservation;
 using Plant.Application.Plants.Queries.GetPlantList;
 using Plant.Application.Plants.Queries.GetPlantObservationList;
@@ -111,6 +112,22 @@ public class PlantController(IMediator mediator) : Controller
             Value = command.Value,
             Unit = command.Value.HasValue ? unit : null,
             ObservedAt = command.ObservedAt
+        }, cancellationToken);
+
+        var payload = new { result.IsSuccess, Messages = result.Messages ?? [] };
+        return result.IsSuccess ? Ok(payload) : BadRequest(payload);
+    }
+
+    [HttpDelete]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteObservation(Guid id, CancellationToken cancellationToken)
+    {
+        if (id == Guid.Empty)
+            return BadRequest(new { Messages = new[] { "اطلاعات واردشده معتبر نیست." } });
+
+        var result = await mediator.Send(new DeletePlantObservationCommand
+        {
+            Id = id
         }, cancellationToken);
 
         var payload = new { result.IsSuccess, Messages = result.Messages ?? [] };

@@ -50,7 +50,8 @@
                  tabindex="0" role="region" aria-labelledby="observations-heading">
                 <ol id="observationList" class="plant-observation-list list-unstyled mb-0"
                     data-url="@Url.Action("ObservationList", new { id = Model.Id })"
-                    data-update-url="@Url.Action("UpdateObservation")"></ol>
+                    data-update-url="@Url.Action("UpdateObservation")"
+                    data-delete-url="@Url.Action("DeleteObservation")"></ol>
             </div>
         </div>
     </section>
@@ -156,6 +157,36 @@
     </form>
 </dialog>
 
+<dialog class="plant-dialog" id="deleteObservationDialog" aria-labelledby="delete-observation-heading">
+    <div class="plant-dialog-header">
+        <div>
+            <p class="plant-eyebrow mb-1">دفتر گیاهان</p>
+            <h2 class="plant-dialog-title" id="delete-observation-heading">حذف مشاهده</h2>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="بستن"></button>
+    </div>
+
+    <form id="deleteObservationForm" method="post">
+        <div class="plant-dialog-body">
+            <p id="deleteObservationError" class="alert alert-danger d-none" role="alert"></p>
+            <p class="mb-0" id="deleteObservationMessage">
+                آیا از حذف این مشاهده مطمئن هستید؟ این کار قابل بازگشت نیست.
+            </p>
+            <input type="hidden" name="Id" id="deleteObservationId" />
+        </div>
+
+        <div class="plant-dialog-footer">
+            <button type="button" class="btn plant-btn-light" data-bs-dismiss="dialog" id="deleteObservationCancel">
+                انصراف
+            </button>
+            <button class="btn plant-btn-danger" type="submit" id="deleteObservationSubmit">
+                حذف مشاهده
+            </button>
+        </div>
+        @Html.AntiForgeryToken()
+    </form>
+</dialog>
+
 @section Styles {
     <link rel="stylesheet" href="~/css/plant-pages.css" asp-append-version="true" />
 }
@@ -164,13 +195,18 @@
     <script src="~/js/plant-observations.js" asp-append-version="true"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            const canCloseDialog = (dialog) =>
+                !dialog.querySelector('button[type="submit"]:disabled');
+
             document.querySelectorAll('.plant-dialog').forEach(dialog => {
                 dialog.querySelectorAll('[data-bs-dismiss="dialog"]').forEach(button => {
-                    button.addEventListener('click', () => dialog.close());
+                    button.addEventListener('click', () => {
+                        if (canCloseDialog(dialog)) dialog.close();
+                    });
                 });
 
                 dialog.addEventListener('click', event => {
-                    if (event.target === dialog) dialog.close();
+                    if (event.target === dialog && canCloseDialog(dialog)) dialog.close();
                 });
             });
 

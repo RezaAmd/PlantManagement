@@ -17,6 +17,12 @@
     const editNote = document.getElementById("editObservationNote");
     const editValue = document.getElementById("editObservationValue");
     const editUnit = document.getElementById("editObservationUnit");
+    const deleteDialog = document.getElementById("deleteObservationDialog");
+    const deleteForm = document.getElementById("deleteObservationForm");
+    const deleteError = document.getElementById("deleteObservationError");
+    const deleteId = document.getElementById("deleteObservationId");
+    const deleteSubmit = document.getElementById("deleteObservationSubmit");
+    const deleteCancel = document.getElementById("deleteObservationCancel");
     const dateFormat = new Intl.DateTimeFormat("fa-IR", { dateStyle: "medium", timeStyle: "short" });
     const valueFormat = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 4 });
     const moreOptionsIcon =
@@ -25,6 +31,7 @@
         "</svg>";
     let loadVersion = 0;
     let editingItem = null;
+    let deletingItem = null;
 
     function parseOptionalNumber(raw) {
         if (raw == null || String(raw).trim() === "") {
@@ -158,8 +165,7 @@
         const deleteButton = document.createElement("button");
         deleteButton.className = "plant-observation-menu-item is-danger";
         deleteButton.type = "button";
-        deleteButton.disabled = true;
-        deleteButton.title = "به‌زودی";
+        deleteButton.dataset.action = "delete";
         deleteButton.setAttribute("role", "menuitem");
         deleteButton.textContent = "حذف";
         deleteItem.append(deleteButton);
@@ -192,6 +198,33 @@
             editDialog.showModal();
         }
         editNote.focus();
+    }
+
+    function openDeleteDialog(item) {
+        closeObservationMenus();
+        deletingItem = item;
+        deleteError.classList.add("d-none");
+        deleteId.value = item.dataset.id ?? "";
+        if (!deleteDialog.open) {
+            deleteDialog.showModal();
+        }
+        deleteCancel.focus();
+    }
+
+    function refreshEmptyState(message) {
+        const hasItems = list.children.length > 0;
+        history.classList.toggle("d-none", !hasItems);
+        status.classList.toggle("d-none", hasItems && !message);
+        if (message) {
+            status.classList.remove("d-none");
+            status.textContent = message;
+            return;
+        }
+
+        if (!hasItems) {
+            status.classList.remove("d-none");
+            status.textContent = "هنوز مشاهده‌ای ثبت نشده است.";
+        }
     }
 
     async function loadObservations(saved = false) {
@@ -249,6 +282,16 @@
             const item = editButton.closest(".plant-observation-item");
             if (item) {
                 openEditDialog(item);
+            }
+            return;
+        }
+
+        const deleteButton = event.target.closest('[data-action="delete"]');
+        if (deleteButton && list.contains(deleteButton)) {
+            event.preventDefault();
+            const item = deleteButton.closest(".plant-observation-item");
+            if (item) {
+                openDeleteDialog(item);
             }
         }
     });
@@ -366,6 +409,73 @@
         editError.classList.add("d-none");
         editSuccess.classList.add("d-none");
         editForm.reset();
+    });
+
+    deleteForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (deleteSubmit.disabled) {
+            return;
+        }
+
+        const id = deleteId.value;
+        if (!id) {
+            deleteError.textContent = "مشاهده انتخاب‌شده معتبر نیست.";
+            deleteError.classList.remove("d-none");
+            return;
+        }
+
+        deleteError.classList.add("d-none");
+        deleteSubmit.disabled = true;
+        deleteCancel.disabled = true;
+        const originalLabel = deleteSubmit.textContent;
+        deleteSubmit.textContent = "در حال حذف…";
+        const fallbackMessage = "حذف مشاهده ممکن نشد. دوباره تلاش کنید.";
+
+        try {
+            const response = await fetch(`${list.dataset.deleteUrl}?id=${encodeURIComponent(id)}`, {
+                method: "DELETE",
+                body: new FormData(deleteForm),
+                headers: { Accept: "application/json" }
+            });
+            const result = await response.json().catch(() => null);
+            if (!response.ok || result?.isSuccess !== true) {
+                deleteError.textContent = result?.messages?.join(" ") || fallbackMessage;
+                deleteError.classList.remove("d-none");
+                return;
+            }
+
+            const item = deletingItem ?? list.querySelector(`.plant-observation-item[data-id="${CSS.escape(id)}"]`);
+            item?.remove();
+            deletingItem = null;
+            if (deleteDialog.open) {
+                deleteDialog.close();
+            }
+            refreshEmptyState("مشاهده حذف شد.");
+        } catch {
+            deleteError.textContent = fallbackMessage;
+            deleteError.classList.remove("d-none");
+        } finally {
+            deleteSubmit.disabled = false;
+            deleteCancel.disabled = false;
+            deleteSubmit.textContent = originalLabel;
+        }
+    });
+
+    deleteDialog.addEventListener("cancel", (event) => {
+        if (deleteSubmit.disabled) {
+            event.preventDefault();
+        }
+    });
+
+    deleteDialog.addEventListener("close", () => {
+        if (deleteSubmit.disabled) {
+            return;
+        }
+
+        deletingItem = null;
+        deleteError.classList.add("d-none");
+        deleteForm.reset();
+        deleteSubmit.textContent = "حذف مشاهده";
     });
 
     loadObservations();
