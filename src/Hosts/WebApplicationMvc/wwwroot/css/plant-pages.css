@@ -1,6 +1,5 @@
 /* Plant pages — aligned with the calm propagation UI. Load after Bootstrap. */
-.plant-collection,
-.observation-page {
+:root {
     --plant-ink: #263b35;
     --plant-muted: #788780;
     --plant-line: #e8eee9;
@@ -11,6 +10,10 @@
     --plant-green-soft: #edf5ef;
     --plant-sage: #dcebe0;
     color: var(--plant-ink);
+}
+
+.plant-collection,
+.observation-page {
     direction: rtl;
 }
 .plant-collection { line-height: 1.75; }
